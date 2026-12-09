@@ -16,7 +16,7 @@ spec:
     path: apps/najtanszaplansza
   syncPolicy:
     automated:
-      # prune is false for the same reason it is false for motookazja: this
+      # prune is false for the same reason as elsewhere: this
       # Application owns a StatefulSet holding append-only price history. This only
       # stops a manifest removed from apps/najtanszaplansza/ being deleted from the cluster —
       # deleting this file itself still deletes the Application (clusters/prod is

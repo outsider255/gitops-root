@@ -34,7 +34,6 @@ Run from a trusted PowerShell 7 workstation. The former OVH node and all cluster
 | `granko` | `granko-db` | `POSTGRES_PASSWORD` | Operator; used by Postgres and API |
 | `city-events` | `ghcr-pull` | `.dockerconfigjson` | Operator GHCR credentials |
 | `city-events` | `city-events-secrets` | `POSTGRES_PASSWORD`, `ConnectionStrings__Db`, `EXTRACTOR_DB_PASSWORD`, `NTFY_URL` | Operator; see `apps/city-events` references |
-| `motookazja` | `motookazja-secrets` | `POSTGRES_PASSWORD` | Operator; key referenced by `apps/motookazja/postgres.yaml` |
 | `monitoring` | `grafana-admin` | `admin-user`, `admin-password` | Operator-generated credentials |
 | `argocd` | `argocd-secret` | `oidc.zitadel.clientSecret` | ZITADEL Argo CD OIDC client; enter out of band |
 | `monitoring` | `alertmanager-ntfy` | `url` | Operator notification URL, see `tools/alertmanager-ntfy` |

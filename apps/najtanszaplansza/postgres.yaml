@@ -17,7 +17,7 @@ spec:
       targetPort: 5432
 ---
 # An ordinary ClusterIP so the SSH tunnel has a stable address to forward to. A headless
-# Service has none, which is why motookazja carries this second Service too.
+# Service has none. It needs this second Service.
 apiVersion: v1
 kind: Service
 metadata:
@@ -77,7 +77,7 @@ spec:
           volumeMounts:
             - name: postgres-data
               mountPath: /var/lib/postgresql/data
-          # A startupProbe, which motookazja does not have. Without one, liveness starts
+          # A startupProbe. Without one, liveness starts
           # counting immediately and allows about three minutes before killing the pod —
           # enough for a normal start, not enough for WAL replay after an unclean shutdown
           # or for a restore. A database that gets killed mid-recovery crash-loops, and this
@@ -130,5 +130,5 @@ spec:
             # not price rows, dominate growth. Sized for a few dozen shops
             # and low-tens-of-thousands of matched products over ~1-2 years
             # before this needs revisiting; this volume can't be re-fetched
-            # if it fills, so it errs above motookazja's 10Gi.
+            # if it fills, so it errs high.
             storage: 20Gi
