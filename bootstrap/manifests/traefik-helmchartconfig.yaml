@@ -1,0 +1,14 @@
+# k3s bundled Traefik: only the default entrypoints web (80) and websecure (443) are exposed.
+# Never add extra entrypoints for UIs; route them through these (AGENTS.md "Exposure").
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    ports:
+      web:
+        exposedPort: 80
+      websecure:
+        exposedPort: 443

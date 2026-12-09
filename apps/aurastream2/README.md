@@ -3,7 +3,7 @@
 v2 runs in its own namespace, with its own SQL Server and its own database. **v1 (`apps/aurastream`)
 was retired on 2026-09-16**: its Application, manifests and Grafana dashboard were removed and its
 data deleted without a backup (accepted by the operator). The v1 code repo is kept; its CI bump job
-skips when `apps/aurastream` is absent. Nothing serves the bare `ns3098488.ip-54-36-172.eu` host any more.
+skips when `apps/aurastream` is absent. Nothing serves the bare `kraken` host any more.
 
 Manifests are ported from `aurastream2/deploy/` with the cluster-specific placeholders resolved.
 The reasoning behind each one (why the media PVC is RWO, why the streamer is `replicas: 1` +
@@ -20,7 +20,7 @@ Traefik  Host(`aurastream.stocznia.dev`)  → aurastream2-web
 nginx    /api/health                      → aurastream2-api:80
 ```
 
-Until 2026-09-08 v2 shared v1's hostname `ns3098488.ip-54-36-172.eu` and owned `/aurastream2`
+Until 2026-09-08 v2 shared v1's hostname `kraken` and owned `/aurastream2`
 there, with Traefik stripping the prefix. That route, its `strip-aurastream2` Middleware and the
 duplicate `aurastream2-tls` certificate were **retired on 2026-09-09**. They were kept alive for a
 day after the move because media URLs Buffer already held carried the old base — and the safe

@@ -12,7 +12,7 @@ public sealed class ZitadelSystemClientTests
     public async Task EnsureInstanceAsync_returns_existing_matching_domain_without_creating()
     {
         var handler = new RecordingHandler("""
-            { "result": [{ "id": "987", "name": "Planszomat", "domains": [{ "domain": "login.najtanszaplansza.pl" }] }] }
+            { "result": [{ "id": "987", "name": "najtanszaplansza", "domains": [{ "domain": "login.najtanszaplansza.pl" }] }] }
             """);
         using var http = new HttpClient(handler) { BaseAddress = new Uri("https://identity.example.test") };
         var logs = new List<string>();
@@ -20,7 +20,7 @@ public sealed class ZitadelSystemClientTests
 
         var result = await client.EnsureInstanceAsync(Spec(), Owner(), CancellationToken.None);
 
-        Assert.Equal(new EnsureResult("planszomat", "987", false), result);
+        Assert.Equal(new EnsureResult("najtanszaplansza", "987", false), result);
         var request = Assert.Single(handler.Requests);
         Assert.Equal(HttpMethod.Post, request.Method);
         Assert.Equal("/system/v1/instances/_search", request.Path);
@@ -44,7 +44,7 @@ public sealed class ZitadelSystemClientTests
 
         var result = await client.EnsureInstanceAsync(Spec(), Owner(), CancellationToken.None);
 
-        Assert.Equal(new EnsureResult("planszomat", "987", true), result);
+        Assert.Equal(new EnsureResult("najtanszaplansza", "987", true), result);
         Assert.Equal(2, handler.Requests.Count);
         Assert.Equal("/system/v1/instances/_create", handler.Requests[1].Path);
     }
@@ -69,7 +69,7 @@ public sealed class ZitadelSystemClientTests
 
         var result = await client.EnsureInstanceAsync(Spec(), Owner(), CancellationToken.None);
 
-        Assert.Equal(new EnsureResult("planszomat", "987", false), result);
+        Assert.Equal(new EnsureResult("najtanszaplansza", "987", false), result);
         var search = Assert.Single(handler.Requests);
         Assert.Equal("/system/v1/instances/_search", search.Path);
         using var body = JsonDocument.Parse(search.Body);
@@ -88,15 +88,15 @@ public sealed class ZitadelSystemClientTests
 
         var result = await client.EnsureInstanceAsync(Spec(), Owner(), CancellationToken.None);
 
-        Assert.Equal(new EnsureResult("planszomat", "123456789", true), result);
+        Assert.Equal(new EnsureResult("najtanszaplansza", "123456789", true), result);
         Assert.Collection(handler.Requests,
             search => Assert.Equal("/system/v1/instances/_search", search.Path),
             create =>
             {
                 Assert.Equal("/system/v1/instances/_create", create.Path);
                 using var body = JsonDocument.Parse(create.Body);
-                Assert.Equal("Planszomat", body.RootElement.GetProperty("instanceName").GetString());
-                Assert.Equal("Planszomat", body.RootElement.GetProperty("firstOrgName").GetString());
+                Assert.Equal("najtanszaplansza", body.RootElement.GetProperty("instanceName").GetString());
+                Assert.Equal("najtanszaplansza", body.RootElement.GetProperty("firstOrgName").GetString());
                 Assert.Equal("login.najtanszaplansza.pl", body.RootElement.GetProperty("customDomain").GetString());
                 Assert.Equal("pl", body.RootElement.GetProperty("defaultLanguage").GetString());
                 var human = body.RootElement.GetProperty("human");
@@ -134,8 +134,8 @@ public sealed class ZitadelSystemClientTests
     {
         var handler = new RecordingHandler("""
             { "result": [
-                { "id": "987", "name": "Planszomat", "domains": [{ "domain": "login.najtanszaplansza.pl" }] },
-                { "id": "654", "name": "Planszomat", "domains": [{ "domain": "login.najtanszaplansza.pl" }] }
+                { "id": "987", "name": "najtanszaplansza", "domains": [{ "domain": "login.najtanszaplansza.pl" }] },
+                { "id": "654", "name": "najtanszaplansza", "domains": [{ "domain": "login.najtanszaplansza.pl" }] }
             ] }
             """);
         using var http = new HttpClient(handler) { BaseAddress = new Uri("https://identity.example.test") };
@@ -180,7 +180,7 @@ public sealed class ZitadelSystemClientTests
     }
 
     private static ProductInstanceSpec Spec() => new(
-        "planszomat", "Planszomat", "Planszomat", "pl", "login.najtanszaplansza.pl", "ZITADEL_OWNER_PLANSZOMAT");
+        "najtanszaplansza", "najtanszaplansza", "najtanszaplansza", "pl", "login.najtanszaplansza.pl", "ZITADEL_OWNER_NAJTANSZAPLANSZA");
 
     private static InstanceOwner Owner() => new("owner@example.test", "owner@example.test", "Primary", "Owner", "from-environment");
 
@@ -236,7 +236,7 @@ public sealed class ZitadelSystemClientTests
             {
                 Content = new StringContent(
                     isExactDomainQuery
-                        ? "{ \"result\": [{ \"id\": \"987\", \"name\": \"Planszomat\", \"domains\": [{ \"domain\": \"login.najtanszaplansza.pl\" }] }] }"
+                        ? "{ \"result\": [{ \"id\": \"987\", \"name\": \"najtanszaplansza\", \"domains\": [{ \"domain\": \"login.najtanszaplansza.pl\" }] }] }"
                         : "{ \"result\": [] }",
                     Encoding.UTF8,
                     "application/json"),

@@ -11,8 +11,8 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: planszomat-api
-  namespace: planszomat
+  name: najtanszaplansza-api
+  namespace: najtanszaplansza
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
@@ -25,10 +25,10 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: planszomat-api
+                name: najtanszaplansza-api
                 port:
                   number: 80
   tls:
     - hosts:
         - api.najtanszaplansza.pl
-      secretName: planszomat-api-tls
+      secretName: najtanszaplansza-api-tls

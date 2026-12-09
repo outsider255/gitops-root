@@ -4,28 +4,28 @@
 # Traefik, with a Let's Encrypt certificate from cert-manager.
 #
 # Same pinning discipline as cronjobs.yaml: bump the image only to a SHA a green CI
-# run on master has pushed. The API image is ghcr.io/outsider255/planszomat-api —
+# run on master has pushed. The API image is ghcr.io/outsider255/najtanszaplansza-api —
 # built from Dockerfile.api, separate from the CLI image.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: planszomat-api
-  namespace: planszomat
+  name: najtanszaplansza-api
+  namespace: najtanszaplansza
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: planszomat-api
+      app: najtanszaplansza-api
   template:
     metadata:
       labels:
-        app: planszomat-api
+        app: najtanszaplansza-api
     spec:
       imagePullSecrets:
         - name: ghcr-pull
       containers:
         - name: api
-          image: ghcr.io/outsider255/planszomat-api:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+          image: ghcr.io/outsider255/najtanszaplansza-api:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
           ports:
             - containerPort: 8080
               name: http
@@ -33,24 +33,24 @@ spec:
             - name: PLANSZOMAT_DB
               valueFrom:
                 secretKeyRef:
-                  name: planszomat-db
+                  name: najtanszaplansza-db
                   key: PLANSZOMAT_DB
             # Authentication is ZITADEL-only. All three values are required so the API
             # fails closed instead of starting with an incomplete trust boundary.
             - name: ZITADEL_ISSUER
               valueFrom:
                 secretKeyRef:
-                  name: planszomat-identity
+                  name: najtanszaplansza-identity
                   key: ZITADEL_ISSUER
             - name: OIDC_AUDIENCE
               valueFrom:
                 secretKeyRef:
-                  name: planszomat-identity
+                  name: najtanszaplansza-identity
                   key: OIDC_AUDIENCE
             - name: ZITADEL_ROLE_CLAIM
               valueFrom:
                 secretKeyRef:
-                  name: planszomat-identity
+                  name: najtanszaplansza-identity
                   key: ZITADEL_ROLE_CLAIM
           # TCP, not HTTP: there is no /health route, and probing /deals would run a
           # real database query every period for nothing.
@@ -69,11 +69,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: planszomat-api
-  namespace: planszomat
+  name: najtanszaplansza-api
+  namespace: najtanszaplansza
 spec:
   selector:
-    app: planszomat-api
+    app: najtanszaplansza-api
   ports:
     - port: 80
       targetPort: http

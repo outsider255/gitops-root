@@ -9,14 +9,14 @@ public sealed class BootstrapConfigTests
     {
         var env = new Dictionary<string, string>
         {
-            ["ZITADEL_DOMAIN_PLANSZOMAT"] = "login.najtanszaplansza.pl",
+            ["ZITADEL_DOMAIN_NAJTANSZAPLANSZA"] = "login.najtanszaplansza.pl",
             ["ZITADEL_DOMAIN_AURASTREAM"] = "login.aurastream.example",
         };
 
         var config = BootstrapConfig.Load("instances.json", key => env.GetValueOrDefault(key));
 
         Assert.Equal("login.najtanszaplansza.pl", config.Instances[0].CustomDomain);
-        Assert.Equal("ZITADEL_OWNER_PLANSZOMAT", config.Instances[0].OwnerEnvironmentPrefix);
+        Assert.Equal("ZITADEL_OWNER_NAJTANSZAPLANSZA", config.Instances[0].OwnerEnvironmentPrefix);
         Assert.DoesNotContain("password", File.ReadAllText("instances.json"), StringComparison.OrdinalIgnoreCase);
     }
 
@@ -40,14 +40,14 @@ public sealed class BootstrapConfigTests
     {
         WithTemporaryInstances("""
             { "instances": [
-              { "key": "planszomat", "name": "Planszomat", "firstOrganization": "Planszomat", "defaultLanguage": "pl", "domainEnvironmentVariable": "ZITADEL_DOMAIN_PLANSZOMAT", "ownerEnvironmentPrefix": "ZITADEL_OWNER_PLANSZOMAT" },
-              { "key": "planszomat", "name": "Aurastream", "firstOrganization": "Aurastream", "defaultLanguage": "en", "domainEnvironmentVariable": "ZITADEL_DOMAIN_AURASTREAM", "ownerEnvironmentPrefix": "ZITADEL_OWNER_AURASTREAM" }
+              { "key": "najtanszaplansza", "name": "najtanszaplansza", "firstOrganization": "najtanszaplansza", "defaultLanguage": "pl", "domainEnvironmentVariable": "ZITADEL_DOMAIN_NAJTANSZAPLANSZA", "ownerEnvironmentPrefix": "ZITADEL_OWNER_NAJTANSZAPLANSZA" },
+              { "key": "najtanszaplansza", "name": "Aurastream", "firstOrganization": "Aurastream", "defaultLanguage": "en", "domainEnvironmentVariable": "ZITADEL_DOMAIN_AURASTREAM", "ownerEnvironmentPrefix": "ZITADEL_OWNER_AURASTREAM" }
             ] }
             """, path =>
         {
             var domains = new Dictionary<string, string>
             {
-                ["ZITADEL_DOMAIN_PLANSZOMAT"] = "login.najtanszaplansza.pl",
+                ["ZITADEL_DOMAIN_NAJTANSZAPLANSZA"] = "login.najtanszaplansza.pl",
                 ["ZITADEL_DOMAIN_AURASTREAM"] = "login.aurastream.example",
             };
 
@@ -61,7 +61,7 @@ public sealed class BootstrapConfigTests
     {
         var domains = new Dictionary<string, string>
         {
-            ["ZITADEL_DOMAIN_PLANSZOMAT"] = "login.example",
+            ["ZITADEL_DOMAIN_NAJTANSZAPLANSZA"] = "login.example",
             ["ZITADEL_DOMAIN_AURASTREAM"] = "LOGIN.EXAMPLE",
         };
 

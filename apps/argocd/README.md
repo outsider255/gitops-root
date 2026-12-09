@@ -5,7 +5,7 @@ bootstrap itself. Only its public surface is tracked here: the Ingress and the s
 parameters that decide where the UI answers.
 
 Before this, `argocd-server-ingress` had been applied by hand on 2026-06-22 and left
-untracked for 77 days. It served the UI at `ns3098488.ip-54-36-172.eu/argocd`, with the
+untracked for 77 days. It served the UI at `kraken/argocd`, with the
 local admin password as the only thing in front of a control plane that can deploy
 anything to the cluster.
 
@@ -15,7 +15,7 @@ DNS must resolve before ArgoCD syncs this, or cert-manager cannot solve the HTTP
 challenge and the new hostname has no certificate:
 
 ```
-A  argocd  54.36.172.108   DNS only (grey cloud)
+A  argocd  <new-server-ip>   DNS only (grey cloud)
 ```
 
 The Ingress reuses `secretName: argocd-tls`, so cert-manager re-issues into the existing
@@ -28,7 +28,7 @@ its own.
 not restart anything, so the UI keeps serving under the old prefix until:
 
 ```
-ssh ubuntu@ns3098488.ip-54-36-172.eu \
+ssh kraken \
   "sudo k3s kubectl -n argocd rollout restart deploy/argocd-server"
 ```
 
@@ -57,7 +57,7 @@ so it is never a process argument or a shell-history line on the node:
 
 ```
 $body = '{"stringData":{"oidc.zitadel.clientSecret":"<secret>"}}'
-$body | ssh ubuntu@ns3098488.ip-54-36-172.eu `
+$body | ssh kraken `
   "sudo k3s kubectl -n argocd patch secret argocd-secret --type merge --patch-file /dev/stdin"
 ```
 
@@ -70,7 +70,7 @@ The Secret must exist before `argocd-server` restarts, or the server starts with
 client secret and every login fails at the token exchange. Then:
 
 ```
-ssh ubuntu@ns3098488.ip-54-36-172.eu \
+ssh kraken \
   "sudo k3s kubectl -n argocd rollout restart deploy/argocd-server"
 ```
 

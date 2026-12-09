@@ -20,7 +20,7 @@ Non-secret resources stay owned by ArgoCD. This touches Secrets only.
 #>
 [CmdletBinding()]
 param(
-    [string] $SshTarget = 'ubuntu@ns3098488.ip-54-36-172.eu',
+    [string] $SshTarget = 'kraken',
     [string] $Namespace = 'zitadel',
 
     # First human administrator of the System instance. Signs in once, then must
@@ -251,3 +251,4 @@ Write-Host ''
 Write-Host "Escrow written to $EscrowPath" -ForegroundColor Yellow
 Write-Host 'Move it into the password manager and delete the file.' -ForegroundColor Yellow
 Invoke-Cluster -Arguments 'get secret'
+

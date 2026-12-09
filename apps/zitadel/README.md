@@ -11,7 +11,7 @@
 There is currently no fixed operator VPN or public CIDR to allow-list. Consequently,
 `identity.stocznia.dev` is temporarily publicly reachable while it provides the
 neutral ZITADEL System host. No IP allow-list is attached until a stable operator path
-is supplied. `login.najtanszaplansza.pl` is the Planszomat product issuer/login host
+is supplied. `login.najtanszaplansza.pl` is the najtanszaplansza product issuer/login host
 and must remain free of an operator-only allow-list. Revisit this restriction when the
 operator network path is established.
 
@@ -151,7 +151,7 @@ Keep the corresponding private key only in the password manager/operator workspa
 
 ## Product-instance bootstrap command
 
-`tools/ZitadelBootstrap` creates or reconciles the isolated Planszomat and
+`tools/ZitadelBootstrap` creates or reconciles the isolated najtanszaplansza and
 Aurastream ZITADEL instances described by `tools/ZitadelBootstrap/instances.json`.
 It never deletes instances, domains, organizations, or users.
 
@@ -168,13 +168,13 @@ The apply command requires all of these environment variables in the operator sh
 ZITADEL_SYSTEM_URL
 ZITADEL_SYSTEM_USER
 ZITADEL_SYSTEM_PRIVATE_KEY_FILE
-ZITADEL_DOMAIN_PLANSZOMAT
+ZITADEL_DOMAIN_NAJTANSZAPLANSZA
 ZITADEL_DOMAIN_AURASTREAM
-ZITADEL_OWNER_PLANSZOMAT_USERNAME
-ZITADEL_OWNER_PLANSZOMAT_EMAIL
-ZITADEL_OWNER_PLANSZOMAT_FIRST_NAME
-ZITADEL_OWNER_PLANSZOMAT_LAST_NAME
-ZITADEL_OWNER_PLANSZOMAT_PASSWORD
+ZITADEL_OWNER_NAJTANSZAPLANSZA_USERNAME
+ZITADEL_OWNER_NAJTANSZAPLANSZA_EMAIL
+ZITADEL_OWNER_NAJTANSZAPLANSZA_FIRST_NAME
+ZITADEL_OWNER_NAJTANSZAPLANSZA_LAST_NAME
+ZITADEL_OWNER_NAJTANSZAPLANSZA_PASSWORD
 ZITADEL_OWNER_AURASTREAM_USERNAME
 ZITADEL_OWNER_AURASTREAM_EMAIL
 ZITADEL_OWNER_AURASTREAM_FIRST_NAME
@@ -369,7 +369,7 @@ token. Re-enable the chart machine/PAT writer only together with a separately
 reviewed bootstrap identity and narrowly scoped RBAC.
 
 The cluster uses flannel `10.42.0.0/16`, Service CIDR `10.43.0.0/16`, and the
-single node address `54.36.172.108`. k3s enforces policies with kube-router
+single node address `<new-server-ip>`. k3s enforces policies with kube-router
 iptables chains, where Service traffic can be evaluated after DNAT as a pod or
 node destination. External HTTPS and SMTP `ipBlock` rules therefore exclude the
 Service CIDR, Pod CIDR, node `/32`, loopback, and link-local ranges. Explicit
@@ -563,6 +563,6 @@ Invoke-WebRequest https://identity.stocznia.dev/ui/v2/login
 
 Expect one ready PostgreSQL pod, two ready core pods, two ready Login V2 pods,
 successful setup Jobs, a bound retained PVC, Ready certificates, System-instance
-discovery, and HTTP 200 readiness and login responses. The Planszomat hostname
+discovery, and HTTP 200 readiness and login responses. The najtanszaplansza hostname
 cannot return issuer-specific discovery until its virtual instance is created by
 the provisioning plan.

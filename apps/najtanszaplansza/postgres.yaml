@@ -1,4 +1,4 @@
-# Postgres for Planszomat. Nothing here is reachable from outside the cluster — the node has a
+# Postgres for najtanszaplansza. Nothing here is reachable from outside the cluster — the node has a
 # public IP and Postgres is among the most scanned ports on the internet. Reach it with
 # scripts/db-tunnel.ps1, which forwards to the postgres-tunnel Service's ClusterIP.
 
@@ -7,7 +7,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: postgres
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   clusterIP: None
   selector:
@@ -22,7 +22,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: postgres-tunnel
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   type: ClusterIP
   selector:
@@ -35,7 +35,7 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: postgres
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   serviceName: postgres
   replicas: 1
@@ -61,13 +61,13 @@ spec:
               name: postgres
           env:
             - name: POSTGRES_DB
-              value: planszomat
+              value: najtanszaplansza
             - name: POSTGRES_USER
-              value: planszomat
+              value: najtanszaplansza
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: planszomat-db
+                  name: najtanszaplansza-db
                   key: POSTGRES_PASSWORD
             # The PVC root is not empty on first mount (lost+found), which
             # makes initdb refuse to run. Keeping the cluster in a subdirectory
@@ -85,18 +85,18 @@ spec:
           # costs nothing on a good night.
           startupProbe:
             exec:
-              command: ["pg_isready", "-U", "planszomat", "-d", "planszomat"]
+              command: ["pg_isready", "-U", "najtanszaplansza", "-d", "najtanszaplansza"]
             periodSeconds: 10
             failureThreshold: 30
           readinessProbe:
             exec:
-              command: ["pg_isready", "-U", "planszomat", "-d", "planszomat"]
+              command: ["pg_isready", "-U", "najtanszaplansza", "-d", "najtanszaplansza"]
             initialDelaySeconds: 10
             periodSeconds: 10
             failureThreshold: 6
           livenessProbe:
             exec:
-              command: ["pg_isready", "-U", "planszomat", "-d", "planszomat"]
+              command: ["pg_isready", "-U", "najtanszaplansza", "-d", "najtanszaplansza"]
             initialDelaySeconds: 30
             periodSeconds: 30
             failureThreshold: 5

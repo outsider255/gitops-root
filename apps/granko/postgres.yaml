@@ -121,5 +121,5 @@ spec:
         resources:
           requests:
             # Events, participants, proposals and chat are small text rows with no media and no
-            # history table. Nothing here resembles planszomat's 20Gi of price snapshots.
+            # history table. Nothing here resembles najtanszaplansza's 20Gi of price snapshots.
             storage: 5Gi

@@ -1,17 +1,17 @@
 # Nightly pg_dump at 05:30 UTC, after publish-issue. Price history cannot be recrawled, so
 # this is the only copy that survives a lost node. Local copy on kraken (3 days) for fast
-# restores; copy to the private Cloudflare R2 bucket planszomat-backups (7 daily + 4 weekly).
+# restores; copy to the private Cloudflare R2 bucket najtanszaplansza-backups (7 daily + 4 weekly).
 # Not encrypted on purpose: the DB holds no emails or passwords, and a key kept only in
 # this cluster would die with the node it is meant to survive.
-# Secret planszomat-backup is created by Planszomat/scripts/bootstrap-backup-secret.ps1.
+# Secret najtanszaplansza-backup is created by najtanszaplansza/scripts/bootstrap-backup-secret.ps1.
 # A failed Job alerts through KubeJobFailed -> ntfy; a run that never happens alerts through
-# PlanszomatCronJobStale (monitoring.yaml).
-# Run now: sudo -n k3s kubectl -n planszomat create job --from=cronjob/planszomat-backup backup-manual
+# najtanszaplanszaCronJobStale (monitoring.yaml).
+# Run now: sudo -n k3s kubectl -n najtanszaplansza create job --from=cronjob/najtanszaplansza-backup backup-manual
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: backups
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: local-path
@@ -19,14 +19,14 @@ spec:
     requests:
       storage: 20Gi
 ---
-# Non-secret rclone settings; the Secret planszomat-backup adds
+# Non-secret rclone settings; the Secret najtanszaplansza-backup adds
 # RCLONE_CONFIG_R2_ENDPOINT, RCLONE_CONFIG_R2_ACCESS_KEY_ID,
 # and RCLONE_CONFIG_R2_SECRET_ACCESS_KEY.
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: planszomat-rclone
-  namespace: planszomat
+  name: najtanszaplansza-rclone
+  namespace: najtanszaplansza
 data:
   RCLONE_CONFIG_R2_TYPE: s3
   RCLONE_CONFIG_R2_PROVIDER: Cloudflare
@@ -35,8 +35,8 @@ data:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: planszomat-backup
-  namespace: planszomat
+  name: najtanszaplansza-backup
+  namespace: najtanszaplansza
 spec:
   suspend: false
   timeZone: Etc/UTC
@@ -60,8 +60,8 @@ spec:
               args:
                 - |
                   set -eu
-                  name="planszomat-$(date +%F).dump"
-                  pg_dump -h postgres -U planszomat -d planszomat -Fc -f "/work/$name"
+                  name="najtanszaplansza-$(date +%F).dump"
+                  pg_dump -h postgres -U najtanszaplansza -d najtanszaplansza -Fc -f "/work/$name"
                   pg_restore --list "/work/$name" > /dev/null
                   mkdir -p /local/daily
                   cp "/work/$name" /local/daily/
@@ -71,7 +71,7 @@ spec:
                 - name: PGPASSWORD
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: POSTGRES_PASSWORD
               volumeMounts:
                 - { name: work, mountPath: /work }
@@ -87,14 +87,14 @@ spec:
                 - |
                   set -eu
                   file="$(ls /work/*.dump)"
-                  rclone copyto "$file" "r2:planszomat-backups/daily/$(basename "$file")"
-                  if [ "$(date +%u)" = 7 ]; then rclone copyto "$file" "r2:planszomat-backups/weekly/$(basename "$file")"; fi
-                  rclone delete r2:planszomat-backups/daily --min-age 7d
-                  rclone delete r2:planszomat-backups/weekly --min-age 28d
-                  rclone lsl r2:planszomat-backups/
+                  rclone copyto "$file" "r2:najtanszaplansza-backups/daily/$(basename "$file")"
+                  if [ "$(date +%u)" = 7 ]; then rclone copyto "$file" "r2:najtanszaplansza-backups/weekly/$(basename "$file")"; fi
+                  rclone delete r2:najtanszaplansza-backups/daily --min-age 7d
+                  rclone delete r2:najtanszaplansza-backups/weekly --min-age 28d
+                  rclone lsl r2:najtanszaplansza-backups/
               envFrom:
-                - configMapRef: { name: planszomat-rclone }
-                - secretRef: { name: planszomat-backup }
+                - configMapRef: { name: najtanszaplansza-rclone }
+                - secretRef: { name: najtanszaplansza-backup }
               volumeMounts:
                 - { name: work, mountPath: /work, readOnly: true }
               resources:
@@ -107,12 +107,12 @@ spec:
 # Monthly restore test: newest dump from R2 (proves the off-node copy and its credentials),
 # restored into a throwaway Postgres in the pod, then row-count checks. Fails if the newest
 # dump is older than 2 days. Failure alerts via KubeJobFailed -> ntfy.
-# Run now: sudo -n k3s kubectl -n planszomat create job --from=cronjob/planszomat-restore-test restore-test-manual
+# Run now: sudo -n k3s kubectl -n najtanszaplansza create job --from=cronjob/najtanszaplansza-restore-test restore-test-manual
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: planszomat-restore-test
-  namespace: planszomat
+  name: najtanszaplansza-restore-test
+  namespace: najtanszaplansza
 spec:
   suspend: false
   timeZone: Etc/UTC
@@ -135,14 +135,14 @@ spec:
               args:
                 - |
                   set -eu
-                  latest="$(rclone lsf r2:planszomat-backups/daily --include '*.dump' | sort | tail -n 1)"
+                  latest="$(rclone lsf r2:najtanszaplansza-backups/daily --include '*.dump' | sort | tail -n 1)"
                   [ -n "$latest" ] || { echo "no dump in R2"; exit 1; }
                   echo "newest: $latest"
-                  [ -n "$(rclone lsf r2:planszomat-backups/daily --include "$latest" --max-age 2d)" ] || { echo "newest dump older than 2 days"; exit 1; }
-                  rclone copyto "r2:planszomat-backups/daily/$latest" /work/latest.dump
+                  [ -n "$(rclone lsf r2:najtanszaplansza-backups/daily --include "$latest" --max-age 2d)" ] || { echo "newest dump older than 2 days"; exit 1; }
+                  rclone copyto "r2:najtanszaplansza-backups/daily/$latest" /work/latest.dump
               envFrom:
-                - configMapRef: { name: planszomat-rclone }
-                - secretRef: { name: planszomat-backup }
+                - configMapRef: { name: najtanszaplansza-rclone }
+                - secretRef: { name: najtanszaplansza-backup }
               volumeMounts:
                 - { name: work, mountPath: /work }
               resources:
