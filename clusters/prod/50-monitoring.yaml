@@ -13,7 +13,7 @@ spec:
   source:
     repoURL: https://prometheus-community.github.io/helm-charts
     chart: kube-prometheus-stack
-    targetRevision: "87.2.1"
+    targetRevision: "96.3.0" # checked 2026-12-16: values render unchanged vs 87.2.1
     helm:
       valuesObject:
         # K3s does not expose these control-plane scrape endpoints
@@ -55,6 +55,9 @@ spec:
           # box's public IP, bypassing both.
           service:
             type: ClusterIP
+          # Helm test Pod (added in later charts); nothing runs helm test here.
+          testFramework:
+            enabled: false
 
         alertmanager:
           # Notifications go to an ntfy topic (phone push). The topic URL is a secret — anyone
