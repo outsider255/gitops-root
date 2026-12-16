@@ -2,7 +2,7 @@
 param(
     [string] $SshTarget = 'kraken',
     [string] $User = 'outsider255',
-    [string[]] $Namespaces = @('najtanszaplansza', 'aurastream2', 'granko', 'city-events')
+    [string[]] $Namespaces = @('najtanszaplansza', 'aurastream2', 'granko')
 )
 
 # Writes Secret ghcr-pull (kubernetes.io/dockerconfigjson) into every namespace that pulls
@@ -16,7 +16,7 @@ if ([string]::IsNullOrWhiteSpace($token)) { throw 'Empty token.' }
 
 # Check the token against GHCR before touching the cluster.
 $basic = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("${User}:$token"))
-$images = 'najtanszaplansza-api', 'najtanszaplansza-cli', 'aurastream2-api', 'granko-api', 'city-events-web'
+$images = 'najtanszaplansza-api', 'najtanszaplansza-cli', 'aurastream2-api', 'granko-api'
 $ok = 0
 foreach ($image in $images) {
     try {

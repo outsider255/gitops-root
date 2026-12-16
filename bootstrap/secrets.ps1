@@ -7,10 +7,9 @@ Run in your own PowerShell window: it prompts. Existing Secrets are left untouch
 only fills what is missing. Values go to the node over SSH stdin only: never as arguments,
 never into a file on the node, never into git.
 
-Generated here: najtanszaplansza-db, granko-db, city-events-secrets, grafana-admin, ZITADEL's
+Generated here: najtanszaplansza-db, granko-db, grafana-admin, ZITADEL's
 five (via apps/zitadel/bootstrap-secrets.ps1).
-Asked for: ntfy topic(s), TypeSafe API key, R2 backup credentials (via the Planszomat script),
-optional Apify token.
+Asked for: ntfy topic, TypeSafe API key, R2 backup credentials (via the Planszomat script).
 Not here, because they need a running ZITADEL: najtanszaplansza-identity, argocd-secret OIDC,
 aurastream2-secrets.
 #>
@@ -53,7 +52,7 @@ function Step([string] $Namespace, [string] $Name, [scriptblock] $Create) {
 }
 
 # Namespaces first: ArgoCD would create them, but the Secrets must exist before it syncs.
-$namespaces = 'najtanszaplansza', 'granko', 'city-events', 'monitoring', 'zitadel', 'aurastream2'
+$namespaces = 'najtanszaplansza', 'granko', 'monitoring', 'zitadel', 'aurastream2'
 ($namespaces | ForEach-Object { "apiVersion: v1`nkind: Namespace`nmetadata:`n  name: $_" }) -join "`n---`n" |
     ssh -o BatchMode=yes $SshTarget 'sudo -n k3s kubectl apply -f -'
 if ($LASTEXITCODE -ne 0) { throw 'Namespace apply failed.' }
@@ -80,34 +79,11 @@ Step monitoring grafana-admin {
 }
 
 # --- ntfy ---------------------------------------------------------------------------------------
-$needAlerts = -not (Test-Secret monitoring alertmanager-ntfy)
-$needCity = -not (Test-Secret city-events city-events-secrets)
-$alertTopic = $null
-if ($needAlerts -or $needCity) {
+if (-not (Test-Secret monitoring alertmanager-ntfy)) {
     $alertTopic = Read-Hidden 'ntfy topic for cluster alerts (just the topic name, not the URL)'
     if (-not $alertTopic) { throw 'An ntfy topic is required.' }
-}
-if ($needAlerts) {
     & (Join-Path $root 'tools/alertmanager-ntfy/apply.ps1') -Topic $alertTopic -SshTarget $SshTarget
 } else { Write-Host 'exists   monitoring/alertmanager-ntfy' }
-
-Step city-events city-events-secrets {
-    $cityTopic = Read-Hidden 'ntfy topic for city-events reports (Enter = same as alerts)'
-    if (-not $cityTopic) { $cityTopic = $alertTopic }
-    $pw = New-Password
-    Set-Secret city-events city-events-secrets ([ordered]@{
-        POSTGRES_PASSWORD     = $pw
-        ConnectionStrings__Db = "Host=postgres;Database=city-events;Username=city-events;Password=$pw"
-        EXTRACTOR_DB_PASSWORD = (New-Password)
-        NTFY_URL              = "https://ntfy.sh/$cityTopic"
-    })
-}
-
-Step city-events city-events-apify {
-    $apify = Read-Hidden 'Apify API token for city-events (optional, Enter = skip; watcher then skips Facebook)'
-    if ($apify) { Set-Secret city-events city-events-apify ([ordered]@{ token = $apify }) }
-    else { Write-Host 'skipped  city-events/city-events-apify' }
-}
 
 # --- najtanszaplansza external keys -------------------------------------------------------------
 Step najtanszaplansza najtanszaplansza-typesafe {
