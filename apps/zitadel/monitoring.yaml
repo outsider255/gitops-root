@@ -47,11 +47,11 @@ spec:
         - alert: ZitadelCertificateExpiringSoon
           expr: |
             (
-              certmanager_certificate_expiration_timestamp_seconds{namespace="zitadel",name=~"zitadel-(system|planszomat)-tls"} - time() < 14 * 24 * 60 * 60
+              certmanager_certificate_expiration_timestamp_seconds{namespace="zitadel",name=~"zitadel-(system|najtanszaplansza)-tls"} - time() < 14 * 24 * 60 * 60
             )
               and on (namespace, name)
             (
-              certmanager_certificate_ready_status{namespace="zitadel",name=~"zitadel-(system|planszomat)-tls",condition="True"} == 1
+              certmanager_certificate_ready_status{namespace="zitadel",name=~"zitadel-(system|najtanszaplansza)-tls",condition="True"} == 1
             )
           for: 15m
           labels:
@@ -62,10 +62,10 @@ spec:
         - alert: ZitadelCertificateExpiryMissing
           expr: |
             (
-              certmanager_certificate_ready_status{namespace="zitadel",name=~"zitadel-(system|planszomat)-tls",condition="True"} == 1
+              certmanager_certificate_ready_status{namespace="zitadel",name=~"zitadel-(system|najtanszaplansza)-tls",condition="True"} == 1
             )
               unless on (namespace, name)
-            certmanager_certificate_expiration_timestamp_seconds{namespace="zitadel",name=~"zitadel-(system|planszomat)-tls"}
+            certmanager_certificate_expiration_timestamp_seconds{namespace="zitadel",name=~"zitadel-(system|najtanszaplansza)-tls"}
           for: 15m
           labels:
             severity: critical
@@ -74,9 +74,9 @@ spec:
             description: Certificate {{ $labels.name }} is Ready but its expiry metric is absent.
         - alert: ZitadelCertificateNotReady
           expr: |
-            certmanager_certificate_ready_status{namespace="zitadel",name=~"zitadel-(system|planszomat)-tls",condition="True"} == 0
+            certmanager_certificate_ready_status{namespace="zitadel",name=~"zitadel-(system|najtanszaplansza)-tls",condition="True"} == 0
               or absent(certmanager_certificate_ready_status{namespace="zitadel",name="zitadel-system-tls",condition="True"})
-              or absent(certmanager_certificate_ready_status{namespace="zitadel",name="zitadel-planszomat-tls",condition="True"})
+              or absent(certmanager_certificate_ready_status{namespace="zitadel",name="zitadel-najtanszaplansza-tls",condition="True"})
           for: 15m
           labels:
             severity: critical

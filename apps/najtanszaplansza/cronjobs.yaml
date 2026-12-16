@@ -14,13 +14,13 @@
 # All eight image lines below must move together — an operator who updates seven and misses
 # the eighth gets ImagePullBackOff at 01:00 with no alerting anywhere in this project to
 # surface it. Verify after any bump:
-#   grep -o '^ *image: ghcr.io/outsider255/planszomat-cli:[^ ]*' cronjobs.yaml | sort -u
+#   grep -o '^ *image: ghcr.io/outsider255/najtanszaplansza-cli:[^ ]*' cronjobs.yaml | sort -u
 # must print exactly one line.
 apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: check-categories
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   suspend: false
   timeZone: Etc/UTC
@@ -48,7 +48,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               # Queues category_review rows for the local review-categories CLI, which
               # rewrites the shop config in git; this job never changes crawl scope itself.
               args: ["check-categories"]
@@ -56,7 +56,7 @@ spec:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               resources:
                 requests:
@@ -69,7 +69,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: check-matches
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   # Suspended 2026-10-31: it gates the old matcher, failed nightly since 2026-08-21 on 18
   # offers nobody acted on, and the rebuild replaces it with the golden set.
@@ -96,13 +96,13 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               args: ["check-matches"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               resources:
                 requests:
@@ -115,7 +115,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: crawl-rebel
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   suspend: false
   timeZone: Etc/UTC
@@ -148,13 +148,13 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               args: ["crawl", "rebel"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               # Starting point, not measured: a crawl holds shop pages in memory while
               # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
@@ -171,7 +171,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: crawl-planszostrefa
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   suspend: false
   timeZone: Etc/UTC
@@ -204,13 +204,13 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               args: ["crawl", "planszostrefa"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               # Starting point, not measured: a crawl holds shop pages in memory while
               # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
@@ -227,7 +227,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: crawl-grybezpradu
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   # Onboarded 2026-09-30: ~4,700 product pages, first full crawl about 2 h.
   suspend: false
@@ -261,13 +261,13 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               args: ["crawl", "grybezpradu"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               # Starting point, not measured: a crawl holds shop pages in memory while
               # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
@@ -284,7 +284,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: crawl-3trolle
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   # Onboarded 2026-09-30: ~13,100 product pages, first full crawl about 6 h.
   suspend: false
@@ -318,13 +318,13 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               args: ["crawl", "3trolle"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               # Starting point, not measured: a crawl holds shop pages in memory while
               # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
@@ -341,7 +341,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: crawl-xjoy
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   # Onboarded 2026-09-30: ~8,900 product pages, first full crawl about 4 h.
   suspend: false
@@ -375,13 +375,13 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               args: ["crawl", "xjoy"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               # Starting point, not measured: a crawl holds shop pages in memory while
               # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
@@ -398,7 +398,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: crawl-graszki
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   # Onboarded 2026-09-30: ~1,500 product pages, first full crawl about 40 min.
   suspend: false
@@ -432,13 +432,13 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               args: ["crawl", "graszki"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               # Starting point, not measured: a crawl holds shop pages in memory while
               # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
@@ -455,7 +455,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: crawl-abondegames
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   # Onboarded 2026-10-31: ~1,500 product pages (sitemap), first full crawl about 1 h.
   suspend: false
@@ -489,13 +489,13 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               args: ["crawl", "abondegames"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               # Starting point, not measured: a crawl holds shop pages in memory while
               # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
@@ -513,7 +513,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: crawl-planszownia
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   # Onboarded 2026-10-31: ~170 product pages (sitemap of sklep.planszownia.pl), a few minutes.
   suspend: false
@@ -547,13 +547,13 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               args: ["crawl", "planszownia"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               # Starting point, not measured: a crawl holds shop pages in memory while
               # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
@@ -571,7 +571,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: crawl-dragonus
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   # Onboarded 2026-10-31: ~4,800 product pages (sitemap), first full crawl a few hours.
   suspend: false
@@ -605,13 +605,13 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               args: ["crawl", "dragonus"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               # Starting point, not measured: a crawl holds shop pages in memory while
               # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
@@ -629,7 +629,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: crawl-planszomania
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   # Onboarded 2026-10-31: ~4,000 product pages found by walking 11 categories (no sitemap); duration unmeasured.
   suspend: false
@@ -663,13 +663,13 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               args: ["crawl", "planszomania"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               # Starting point, not measured: a crawl holds shop pages in memory while
               # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
@@ -687,7 +687,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: crawl-granaczas
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   # Onboarded 2026-10-31: ~1,600 product pages found by walking the product listing (no sitemap); duration unmeasured.
   suspend: false
@@ -721,13 +721,13 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               args: ["crawl", "granaczas"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               # Starting point, not measured: a crawl holds shop pages in memory while
               # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
@@ -744,7 +744,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: crawl-mepel
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   # Onboarded 2026-09-30: ~20,000 product pages: the first full crawl (~9 h) exceeds the 7 h deadline below and completes over two nights; later nights fetch only changed pages plus the staleness floor.
   suspend: false
@@ -778,13 +778,13 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               args: ["crawl", "mepel"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               # Starting point, not measured: a crawl holds shop pages in memory while
               # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
@@ -801,7 +801,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: crawl-aleplanszowki
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   suspend: false
   timeZone: Etc/UTC
@@ -834,13 +834,13 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               args: ["crawl", "aleplanszowki"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               # Starting point, not measured: a crawl holds shop pages in memory while
               # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
@@ -857,7 +857,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: publish-issue
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   suspend: false
   timeZone: Etc/UTC
@@ -888,7 +888,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/planszomat-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
+              image: ghcr.io/outsider255/najtanszaplansza-cli:a2cdb0e654203a7db4e7cfcf4bead3ee8c5fc7c2
               # No date argument: the command defaults to today in UTC, and the crawls
               # it depends on ran at 01:00-02:00 the same UTC day. Only failure to reach a
               # strict majority of enabled shops blocks publication; a minority outage still
@@ -898,7 +898,7 @@ spec:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
-                      name: planszomat-db
+                      name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
               resources:
                 requests:

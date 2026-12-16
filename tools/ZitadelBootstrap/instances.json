@@ -1,12 +1,12 @@
 {
   "instances": [
     {
-      "key": "planszomat",
-      "name": "Planszomat",
-      "firstOrganization": "Planszomat",
+      "key": "najtanszaplansza",
+      "name": "najtanszaplansza",
+      "firstOrganization": "najtanszaplansza",
       "defaultLanguage": "pl",
-      "domainEnvironmentVariable": "ZITADEL_DOMAIN_PLANSZOMAT",
-      "ownerEnvironmentPrefix": "ZITADEL_OWNER_PLANSZOMAT"
+      "domainEnvironmentVariable": "ZITADEL_DOMAIN_NAJTANSZAPLANSZA",
+      "ownerEnvironmentPrefix": "ZITADEL_OWNER_NAJTANSZAPLANSZA"
     },
     {
       "key": "aurastream",
@@ -18,3 +18,4 @@
     }
   ]
 }
+

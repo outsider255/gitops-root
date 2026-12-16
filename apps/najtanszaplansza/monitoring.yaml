@@ -1,0 +1,48 @@
+# najtanszaplansza alerts on top of the kube-prometheus-stack defaults, which already cover a
+# failed Job (KubeJobFailed) and one stuck for 12 h (KubeJobNotCompleted). These add the
+# silent cases: a CronJob that stops running, and the API or Postgres being down.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: najtanszaplansza
+  namespace: najtanszaplansza
+  # No sync-wave: a later wave waits for every CronJob in wave 0 to be healthy, and one
+  # failed crawl run marks a CronJob Degraded, which stalled the whole sync on 2026-10-31.
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: najtanszaplansza
+      rules:
+        # Every najtanszaplansza CronJob except the monthly restore test runs daily. A wedged Job
+        # under concurrencyPolicy: Forbid, or a missed start window, shows up only here.
+        - alert: najtanszaplanszaCronJobStale
+          expr: |
+            (
+              time() - max by (namespace, cronjob) (
+                kube_cronjob_status_last_successful_time{namespace="najtanszaplansza",cronjob!="najtanszaplansza-restore-test"}
+              ) > 26 * 60 * 60
+            )
+              unless on (namespace, cronjob)
+            (kube_cronjob_spec_suspend{namespace="najtanszaplansza"} == 1)
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "najtanszaplansza CronJob {{ $labels.cronjob }} has not succeeded for over 26 h"
+        - alert: najtanszaplanszaApiDown
+          expr: |
+            kube_deployment_status_replicas_available{namespace="najtanszaplansza",deployment="najtanszaplansza-api"} < 1
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: najtanszaplansza API has no available replica
+        - alert: najtanszaplanszaPostgresDown
+          expr: |
+            kube_statefulset_status_replicas_ready{namespace="najtanszaplansza",statefulset="postgres"} < 1
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: najtanszaplansza Postgres has no ready replica

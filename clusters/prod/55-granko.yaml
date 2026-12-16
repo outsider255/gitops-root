@@ -16,7 +16,7 @@ spec:
     path: apps/granko
   syncPolicy:
     automated:
-      # prune is false for the same reason it is false for planszomat and motookazja: this
+      # prune is false for the same reason it is false for najtanszaplansza: this
       # Application owns a StatefulSet holding the only copy of live event data, on node-local
       # storage with no backups. This only stops a manifest removed from apps/granko/ being deleted
       # from the cluster — deleting THIS file still deletes the Application (clusters/prod is

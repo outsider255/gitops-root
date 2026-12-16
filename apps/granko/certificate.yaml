@@ -8,7 +8,7 @@
 # self-signed default: no manifest error, no Argo error, just a browser warning.
 #
 # What is still unverified is DNS. api.granko.party does not resolve at all yet; it needs an A
-# record to 54.36.172.108, and that record must be DNS-only (grey cloud). An orange-cloud record
+# record to 51.75.146.42, and that record must be DNS-only (grey cloud). An orange-cloud record
 # proxies port 80 and the HTTP-01 challenge never reaches Traefik. That is an H3c step.
 apiVersion: cert-manager.io/v1
 kind: Certificate

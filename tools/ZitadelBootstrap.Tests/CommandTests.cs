@@ -10,7 +10,7 @@ public sealed class CommandTests
     {
         var domains = new Dictionary<string, string>
         {
-            ["ZITADEL_DOMAIN_PLANSZOMAT"] = "login.najtanszaplansza.pl",
+            ["ZITADEL_DOMAIN_NAJTANSZAPLANSZA"] = "login.najtanszaplansza.pl",
             ["ZITADEL_DOMAIN_AURASTREAM"] = "login.aurastream.example",
         };
         var reads = new List<string>();
@@ -29,7 +29,7 @@ public sealed class CommandTests
         Assert.Equal(0, exitCode);
         Assert.Equal(["instances.json"], reads);
         Assert.Equal(
-            "planszomat login.najtanszaplansza.pl instanceId=(dry-run) created" + Environment.NewLine +
+            "najtanszaplansza login.najtanszaplansza.pl instanceId=(dry-run) created" + Environment.NewLine +
             "aurastream login.aurastream.example instanceId=(dry-run) created" + Environment.NewLine,
             output.ToString());
     }
@@ -45,12 +45,12 @@ public sealed class CommandTests
             new CommandDependencies(
                 environment.GetValueOrDefault,
                 path => path == "key.pem" ? GeneratedTestPrivateKey() : File.ReadAllText(path),
-                () => new HttpClient(new StaticResponseHandler("""{ "result": [{ "id": "instance-123", "name": "Planszomat", "domains": [{ "domain": "login.najtanszaplansza.pl" }] }, { "id": "instance-456", "name": "Aurastream", "domains": [{ "domain": "login.aurastream.example" }] }] }""")),
+                () => new HttpClient(new StaticResponseHandler("""{ "result": [{ "id": "instance-123", "name": "najtanszaplansza", "domains": [{ "domain": "login.najtanszaplansza.pl" }] }, { "id": "instance-456", "name": "Aurastream", "domains": [{ "domain": "login.aurastream.example" }] }] }""")),
                 output));
 
         Assert.Equal(0, exitCode);
         Assert.Equal(
-            "planszomat login.najtanszaplansza.pl instanceId=instance-123 unchanged" + Environment.NewLine +
+            "najtanszaplansza login.najtanszaplansza.pl instanceId=instance-123 unchanged" + Environment.NewLine +
             "aurastream login.aurastream.example instanceId=instance-456 unchanged" + Environment.NewLine,
             output.ToString());
     }
@@ -115,11 +115,11 @@ public sealed class CommandTests
     [Theory]
     [InlineData("ZITADEL_SYSTEM_PRIVATE_KEY_FILE", null)]
     [InlineData("ZITADEL_SYSTEM_URL", "http://zitadel.example")]
-    [InlineData("ZITADEL_OWNER_PLANSZOMAT_USERNAME", null)]
-    [InlineData("ZITADEL_OWNER_PLANSZOMAT_EMAIL", null)]
-    [InlineData("ZITADEL_OWNER_PLANSZOMAT_FIRST_NAME", null)]
-    [InlineData("ZITADEL_OWNER_PLANSZOMAT_LAST_NAME", null)]
-    [InlineData("ZITADEL_OWNER_PLANSZOMAT_PASSWORD", null)]
+    [InlineData("ZITADEL_OWNER_NAJTANSZAPLANSZA_USERNAME", null)]
+    [InlineData("ZITADEL_OWNER_NAJTANSZAPLANSZA_EMAIL", null)]
+    [InlineData("ZITADEL_OWNER_NAJTANSZAPLANSZA_FIRST_NAME", null)]
+    [InlineData("ZITADEL_OWNER_NAJTANSZAPLANSZA_LAST_NAME", null)]
+    [InlineData("ZITADEL_OWNER_NAJTANSZAPLANSZA_PASSWORD", null)]
     public async Task Apply_refuses_invalid_or_missing_required_input_before_creating_http(string variable, string? value)
     {
         var environment = RequiredApplyEnvironment();
@@ -140,16 +140,16 @@ public sealed class CommandTests
 
     private static Dictionary<string, string> RequiredApplyEnvironment() => new()
     {
-        ["ZITADEL_DOMAIN_PLANSZOMAT"] = "login.najtanszaplansza.pl",
+        ["ZITADEL_DOMAIN_NAJTANSZAPLANSZA"] = "login.najtanszaplansza.pl",
         ["ZITADEL_DOMAIN_AURASTREAM"] = "login.aurastream.example",
         ["ZITADEL_SYSTEM_URL"] = "https://zitadel.example",
         ["ZITADEL_SYSTEM_USER"] = "system-bootstrap",
         ["ZITADEL_SYSTEM_PRIVATE_KEY_FILE"] = "key.pem",
-        ["ZITADEL_OWNER_PLANSZOMAT_USERNAME"] = "planszomat-owner",
-        ["ZITADEL_OWNER_PLANSZOMAT_EMAIL"] = "owner@najtanszaplansza.pl",
-        ["ZITADEL_OWNER_PLANSZOMAT_FIRST_NAME"] = "Planszomat",
-        ["ZITADEL_OWNER_PLANSZOMAT_LAST_NAME"] = "Owner",
-        ["ZITADEL_OWNER_PLANSZOMAT_PASSWORD"] = "secret",
+        ["ZITADEL_OWNER_NAJTANSZAPLANSZA_USERNAME"] = "najtanszaplansza-owner",
+        ["ZITADEL_OWNER_NAJTANSZAPLANSZA_EMAIL"] = "owner@najtanszaplansza.pl",
+        ["ZITADEL_OWNER_NAJTANSZAPLANSZA_FIRST_NAME"] = "najtanszaplansza",
+        ["ZITADEL_OWNER_NAJTANSZAPLANSZA_LAST_NAME"] = "Owner",
+        ["ZITADEL_OWNER_NAJTANSZAPLANSZA_PASSWORD"] = "secret",
         ["ZITADEL_OWNER_AURASTREAM_USERNAME"] = "aurastream-owner",
         ["ZITADEL_OWNER_AURASTREAM_EMAIL"] = "owner@aurastream.example",
         ["ZITADEL_OWNER_AURASTREAM_FIRST_NAME"] = "Aurastream",

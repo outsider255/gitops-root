@@ -1,4 +1,4 @@
-# Postgres for Planszomat. Nothing here is reachable from outside the cluster — the node has a
+# Postgres for najtanszaplansza. Nothing here is reachable from outside the cluster — the node has a
 # public IP and Postgres is among the most scanned ports on the internet. Reach it with
 # scripts/db-tunnel.ps1, which forwards to the postgres-tunnel Service's ClusterIP.
 
@@ -7,7 +7,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: postgres
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   clusterIP: None
   selector:
@@ -17,12 +17,12 @@ spec:
       targetPort: 5432
 ---
 # An ordinary ClusterIP so the SSH tunnel has a stable address to forward to. A headless
-# Service has none, which is why motookazja carries this second Service too.
+# Service has none. It needs this second Service.
 apiVersion: v1
 kind: Service
 metadata:
   name: postgres-tunnel
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   type: ClusterIP
   selector:
@@ -35,7 +35,7 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: postgres
-  namespace: planszomat
+  namespace: najtanszaplansza
 spec:
   serviceName: postgres
   replicas: 1
@@ -61,13 +61,13 @@ spec:
               name: postgres
           env:
             - name: POSTGRES_DB
-              value: planszomat
+              value: najtanszaplansza
             - name: POSTGRES_USER
-              value: planszomat
+              value: najtanszaplansza
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: planszomat-db
+                  name: najtanszaplansza-db
                   key: POSTGRES_PASSWORD
             # The PVC root is not empty on first mount (lost+found), which
             # makes initdb refuse to run. Keeping the cluster in a subdirectory
@@ -77,7 +77,7 @@ spec:
           volumeMounts:
             - name: postgres-data
               mountPath: /var/lib/postgresql/data
-          # A startupProbe, which motookazja does not have. Without one, liveness starts
+          # A startupProbe. Without one, liveness starts
           # counting immediately and allows about three minutes before killing the pod —
           # enough for a normal start, not enough for WAL replay after an unclean shutdown
           # or for a restore. A database that gets killed mid-recovery crash-loops, and this
@@ -85,18 +85,18 @@ spec:
           # costs nothing on a good night.
           startupProbe:
             exec:
-              command: ["pg_isready", "-U", "planszomat", "-d", "planszomat"]
+              command: ["pg_isready", "-U", "najtanszaplansza", "-d", "najtanszaplansza"]
             periodSeconds: 10
             failureThreshold: 30
           readinessProbe:
             exec:
-              command: ["pg_isready", "-U", "planszomat", "-d", "planszomat"]
+              command: ["pg_isready", "-U", "najtanszaplansza", "-d", "najtanszaplansza"]
             initialDelaySeconds: 10
             periodSeconds: 10
             failureThreshold: 6
           livenessProbe:
             exec:
-              command: ["pg_isready", "-U", "planszomat", "-d", "planszomat"]
+              command: ["pg_isready", "-U", "najtanszaplansza", "-d", "najtanszaplansza"]
             initialDelaySeconds: 30
             periodSeconds: 30
             failureThreshold: 5
@@ -130,5 +130,5 @@ spec:
             # not price rows, dominate growth. Sized for a few dozen shops
             # and low-tens-of-thousands of matched products over ~1-2 years
             # before this needs revisiting; this volume can't be re-fetched
-            # if it fills, so it errs above motookazja's 10Gi.
+            # if it fills, so it errs high.
             storage: 20Gi
