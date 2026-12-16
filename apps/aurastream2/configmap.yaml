@@ -48,7 +48,7 @@ data:
   # ZITADEL puts the client ID in the access token's `aud` array, so the console's own client ID
   # is what the Api must accept. Same value as CI's VITE_OIDC_CLIENT_ID repo variable — an
   # application registered in ZITADEL as a PKCE public client, which is why it has no secret.
-  Oidc__Audience: "389861331303465068"
+  Oidc__Audience: "404233375314870331"
 
   # Defaults already match the code's own defaults (StreamOptions.MinimumPoolTracks = 40,
   # AnalyticsOptions.PerformanceWindowDays = 90) — set explicitly so the deployed value is
