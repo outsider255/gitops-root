@@ -13,4 +13,7 @@ fi
 sudo -n ufw allow 22/tcp
 sudo -n ufw allow 80/tcp
 sudo -n ufw allow 443/tcp
+# k3s pod and service CIDRs: without these UFW drops pod traffic to CoreDNS and the API server.
+sudo -n ufw allow from 10.42.0.0/16 to any
+sudo -n ufw allow from 10.43.0.0/16 to any
 sudo -n ufw --force enable

@@ -1,7 +1,9 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string] $SshTarget,
-    [Parameter(Mandatory)][string] $AcmeEmail
+    [Parameter(Mandatory)][string] $AcmeEmail,
+    # Off by default: the app-of-apps syncs gitops-root main, so apply it only once main holds the rebuild and the Secrets exist.
+    [switch] $WithAppOfApps
 )
 
 $ErrorActionPreference = 'Stop'
@@ -36,6 +38,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Argo CD install failed' }
 ssh $SshTarget 'sudo -n k3s kubectl -n argocd wait --for=condition=Available deployment --all --timeout=300s'
 if ($LASTEXITCODE -ne 0) { throw 'Argo CD did not become ready' }
 
+if (-not $WithAppOfApps) { Write-Host 'Argo CD ready; app-of-apps not applied (pass -WithAppOfApps).'; return }
 Get-Content (Join-Path $root 'clusters/prod/_bootstrap.yaml') -Raw |
     ssh $SshTarget 'sudo -n k3s kubectl apply -f -'
 if ($LASTEXITCODE -ne 0) { throw 'app-of-apps apply failed' }
