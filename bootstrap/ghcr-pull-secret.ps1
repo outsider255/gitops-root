@@ -21,8 +21,8 @@ $ok = 0
 foreach ($image in $images) {
     try {
         $t = (Invoke-RestMethod -Uri "https://ghcr.io/token?scope=repository:${User}/${image}:pull" -Headers @{ Authorization = "Basic $basic" }).token
-        $null = Invoke-WebRequest -Method Head -Uri "https://ghcr.io/v2/${User}/${image}/tags/list" -Headers @{ Authorization = "Bearer $t" }
-        Write-Host "OK      ghcr.io/$User/$image"; $ok++
+        $tags = (Invoke-RestMethod -Uri "https://ghcr.io/v2/${User}/${image}/tags/list?n=1000" -Headers @{ Authorization = "Bearer $t" }).tags
+        Write-Host "OK      ghcr.io/$User/$image ($($tags.Count) tags)"; $ok++
     } catch {
         Write-Host "MISSING ghcr.io/$User/$image ($($_.Exception.Message))"
     }
