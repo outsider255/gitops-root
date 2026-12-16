@@ -9,14 +9,14 @@ Run from a trusted PowerShell 7 workstation. The former OVH node and all cluster
 3. **Configure Traefik.** `bootstrap/apply.ps1 -SshTarget kraken -AcmeEmail $env:ACME_EMAIL` applies the Traefik HelmChartConfig before Argo CD is installed. It exposes only web (80) and websecure (443); HTTPS redirect remains per route.
 4. **Install cert-manager and issuer.** The same script applies the pinned upstream static manifest URL (pin dated in `apply.ps1`), waits for controllers, and applies `bootstrap/manifests/clusterissuer.yaml`. The ClusterIssuer uses ACME HTTP-01 with ingress class `traefik`; email comes from `-AcmeEmail`.
 5. **Install Argo CD.** `bootstrap/apply.ps1` applies the pinned upstream Argo CD v3 manifest (server-side apply; pin dated in `apply.ps1`), waits for it, then applies `clusters/prod/_bootstrap.yaml`. Keep `_bootstrap.yaml` staged until required Secrets exist. Follow `apps/zitadel/README.md` to stage and enable the ZITADEL child Application. Create `argocd/argocd-secret` with key `oidc.zitadel.clientSecret` before `apps/argocd` syncs.
-6. **Create bootstrap Secrets.** `pwsh bootstrap/ghcr-pull-secret.ps1`, then `pwsh bootstrap/secrets.ps1` (prompts; idempotent) cover everything below except the three that need a running ZITADEL. Before enabling the app-of-apps, create namespaces and required Secrets below. For ZITADEL, follow `apps/zitadel/README.md` to stage the child Application manually, create its namespace and Secrets, then enable it. `ghcr-pull` is needed in `najtanszaplansza`, `aurastream2` and `granko`, which pull private GHCR images.
+6. **Create bootstrap Secrets.** `pwsh bootstrap/ghcr-pull-secret.ps1`, then `pwsh bootstrap/secrets.ps1` (prompts; idempotent) cover everything below except the two that need a running ZITADEL. Before enabling the app-of-apps, create namespaces and required Secrets below. For ZITADEL, follow `apps/zitadel/README.md` to stage the child Application manually, create its namespace and Secrets, then enable it. `ghcr-pull` is needed in `najtanszaplansza` and `granko`, which pull private GHCR images.
 7. **Node IP in ZITADEL egress policy.** `apps/zitadel/network-policy.yaml` lists the node IP `51.75.146.42/32` in three `except` entries; change them if the server IP ever changes.
 8. **Update DNS.** Set `CLOUDFLARE_API_TOKEN` in the operator environment and run `pwsh bootstrap/dns-update.ps1 -NewIp <new-ip> -Preview` to inspect. Then rerun without `-Preview` to update the default A records. The script resolves zones by hostname suffix and sets `proxied=false`.
 
 
 | Namespace | Secret | Keys | Creator / source |
 |---|---|---|---|
-| `najtanszaplansza` | `ghcr-pull` | `.dockerconfigjson` | `pwsh bootstrap/ghcr-pull-secret.ps1` (all four namespaces at once) |
+| `najtanszaplansza` | `ghcr-pull` | `.dockerconfigjson` | `pwsh bootstrap/ghcr-pull-secret.ps1` (all namespaces at once) |
 | `najtanszaplansza` | `najtanszaplansza-db` | `POSTGRES_PASSWORD`, `PLANSZOMAT_DB` | Operator supplies DB password and connection string; no creator script is tracked here |
 | `najtanszaplansza` | `najtanszaplansza-api-tls` | `tls.crt`, `tls.key` | cert-manager from `api.najtanszaplansza.pl` Ingress and ClusterIssuer |
 | `najtanszaplansza` | `najtanszaplansza-rclone` | ConfigMap, not a Secret | Created by `apps/najtanszaplansza/backup-cronjob.yaml` |
@@ -28,9 +28,7 @@ Run from a trusted PowerShell 7 workstation. The former OVH node and all cluster
 | `zitadel` | `zitadel-runtime-config` | `config-yaml` | `pwsh apps/zitadel/bootstrap-secrets.ps1` |
 | `zitadel` | `zitadel-login-service-key` | `tls.crt`, `tls.key` | `pwsh apps/zitadel/bootstrap-secrets.ps1` |
 | `zitadel` | `zitadel-system-api-public` | `system-user.pub` | `pwsh apps/zitadel/bootstrap-secrets.ps1` |
-| `aurastream2` | `ghcr-pull` | `.dockerconfigjson` | `pwsh bootstrap/ghcr-pull-secret.ps1` (all four namespaces at once) |
-| `aurastream2` | `aurastream2-secrets` | See `apps/aurastream2/README.md` | App-specific instructions in README |
-| `granko` | `ghcr-pull` | `.dockerconfigjson` | `pwsh bootstrap/ghcr-pull-secret.ps1` (all four namespaces at once) |
+| `granko` | `ghcr-pull` | `.dockerconfigjson` | `pwsh bootstrap/ghcr-pull-secret.ps1` (all namespaces at once) |
 | `granko` | `granko-db` | `POSTGRES_PASSWORD` | Operator; used by Postgres and API |
 | `monitoring` | `grafana-admin` | `admin-user`, `admin-password` | Operator-generated credentials |
 | `argocd` | `argocd-secret` | `oidc.zitadel.clientSecret` | ZITADEL Argo CD OIDC client; enter out of band |

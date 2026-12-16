@@ -10,8 +10,7 @@ never into a file on the node, never into git.
 Generated here: najtanszaplansza-db, granko-db, grafana-admin, ZITADEL's
 five (via apps/zitadel/bootstrap-secrets.ps1).
 Asked for: ntfy topic, TypeSafe API key, R2 backup credentials (via the Planszomat script).
-Not here, because they need a running ZITADEL: najtanszaplansza-identity, argocd-secret OIDC,
-aurastream2-secrets.
+Not here, because they need a running ZITADEL: najtanszaplansza-identity, argocd-secret OIDC.
 #>
 [CmdletBinding()]
 param(
@@ -52,7 +51,7 @@ function Step([string] $Namespace, [string] $Name, [scriptblock] $Create) {
 }
 
 # Namespaces first: ArgoCD would create them, but the Secrets must exist before it syncs.
-$namespaces = 'najtanszaplansza', 'granko', 'monitoring', 'zitadel', 'aurastream2'
+$namespaces = 'najtanszaplansza', 'granko', 'monitoring', 'zitadel'
 ($namespaces | ForEach-Object { "apiVersion: v1`nkind: Namespace`nmetadata:`n  name: $_" }) -join "`n---`n" |
     ssh -o BatchMode=yes $SshTarget 'sudo -n k3s kubectl apply -f -'
 if ($LASTEXITCODE -ne 0) { throw 'Namespace apply failed.' }
@@ -108,4 +107,4 @@ Step najtanszaplansza najtanszaplansza-typesafe {
 & (Join-Path $root 'apps/zitadel/bootstrap-secrets.ps1') -SshTarget $SshTarget
 
 Write-Host ''
-Write-Host 'Done. Still to do after ZITADEL is up: najtanszaplansza-identity, argocd-secret OIDC, aurastream2-secrets.'
+Write-Host 'Done. Still to do after ZITADEL is up: najtanszaplansza-identity, argocd-secret OIDC.'

@@ -4,7 +4,7 @@ param(
     [string[]] $Hostnames = @(
         'api.najtanszaplansza.pl', 'login.najtanszaplansza.pl',
         'identity.stocznia.dev', 'argocd.stocznia.dev', 'grafana.stocznia.dev',
-        'aurastream.stocznia.dev', 'api.granko.party'
+        'api.granko.party'
     ),
     [switch] $Preview
 )
