@@ -16,7 +16,7 @@ Run from a trusted PowerShell 7 workstation. The former OVH node and all cluster
 
 | Namespace | Secret | Keys | Creator / source |
 |---|---|---|---|
-| `najtanszaplansza` | `ghcr-pull` | `.dockerconfigjson` | Operator GHCR credentials |
+| `najtanszaplansza` | `ghcr-pull` | `.dockerconfigjson` | `pwsh bootstrap/ghcr-pull-secret.ps1` (all four namespaces at once) |
 | `najtanszaplansza` | `najtanszaplansza-db` | `POSTGRES_PASSWORD`, `PLANSZOMAT_DB` | Operator supplies DB password and connection string; no creator script is tracked here |
 | `najtanszaplansza` | `najtanszaplansza-api-tls` | `tls.crt`, `tls.key` | cert-manager from `api.najtanszaplansza.pl` Ingress and ClusterIssuer |
 | `najtanszaplansza` | `najtanszaplansza-rclone` | ConfigMap, not a Secret | Created by `apps/najtanszaplansza/backup-cronjob.yaml` |
@@ -28,11 +28,11 @@ Run from a trusted PowerShell 7 workstation. The former OVH node and all cluster
 | `zitadel` | `zitadel-runtime-config` | `config-yaml` | `pwsh apps/zitadel/bootstrap-secrets.ps1` |
 | `zitadel` | `zitadel-login-service-key` | `tls.crt`, `tls.key` | `pwsh apps/zitadel/bootstrap-secrets.ps1` |
 | `zitadel` | `zitadel-system-api-public` | `system-user.pub` | `pwsh apps/zitadel/bootstrap-secrets.ps1` |
-| `aurastream2` | `ghcr-pull` | `.dockerconfigjson` | Operator GHCR credentials |
+| `aurastream2` | `ghcr-pull` | `.dockerconfigjson` | `pwsh bootstrap/ghcr-pull-secret.ps1` (all four namespaces at once) |
 | `aurastream2` | `aurastream2-secrets` | See `apps/aurastream2/README.md` | App-specific instructions in README |
-| `granko` | `ghcr-pull` | `.dockerconfigjson` | Operator GHCR credentials |
+| `granko` | `ghcr-pull` | `.dockerconfigjson` | `pwsh bootstrap/ghcr-pull-secret.ps1` (all four namespaces at once) |
 | `granko` | `granko-db` | `POSTGRES_PASSWORD` | Operator; used by Postgres and API |
-| `city-events` | `ghcr-pull` | `.dockerconfigjson` | Operator GHCR credentials |
+| `city-events` | `ghcr-pull` | `.dockerconfigjson` | `pwsh bootstrap/ghcr-pull-secret.ps1` (all four namespaces at once) |
 | `city-events` | `city-events-secrets` | `POSTGRES_PASSWORD`, `ConnectionStrings__Db`, `EXTRACTOR_DB_PASSWORD`, `NTFY_URL` | Operator; see `apps/city-events` references |
 | `monitoring` | `grafana-admin` | `admin-user`, `admin-password` | Operator-generated credentials |
 | `argocd` | `argocd-secret` | `oidc.zitadel.clientSecret` | ZITADEL Argo CD OIDC client; enter out of band |
