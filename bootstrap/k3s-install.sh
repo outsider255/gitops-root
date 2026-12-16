@@ -1,6 +1,6 @@
 #!/bin/sh
 # Ubuntu 26.04 fresh-host setup. Review version pin before running.
-INSTALL_K3S_VERSION="v1.33.6+k3s1" # verify before run
+INSTALL_K3S_VERSION="v1.36.7+k3s1" # checked 2026-12-16: newest k3s minor that cert-manager v1.21 supports
 
 exec 2>&1
 
