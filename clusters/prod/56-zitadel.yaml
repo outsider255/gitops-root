@@ -13,7 +13,7 @@ spec:
   sources:
     - repoURL: https://charts.zitadel.com
       chart: zitadel
-      targetRevision: "10.0.4"
+      targetRevision: "10.5.0" # 10.0.4 schema has external $refs that Helm 4 (Argo CD 3.6) refuses
       helm:
         releaseName: zitadel
         valueFiles:

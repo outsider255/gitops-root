@@ -334,7 +334,7 @@ declaring the rotation complete.
 
 ## Network-policy contract
 
-The policies intentionally target only labels rendered by chart `10.0.4`:
+The policies intentionally target only labels rendered by chart `10.5.0` (same as `10.0.4`, verified 2026-12-16):
 
 - core: `app.kubernetes.io/name=zitadel`, instance `zitadel`, component `start`;
 - Login V2: `app.kubernetes.io/name=zitadel-login`, instance `zitadel`, component
