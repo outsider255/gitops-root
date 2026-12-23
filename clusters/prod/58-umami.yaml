@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: umami
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: umami
+  source:
+    repoURL: https://github.com/outsider255/gitops-root.git
+    targetRevision: main
+    path: apps/umami
+  syncPolicy:
+    automated:
+      # Owns the StatefulSet with the only copy of the visit statistics.
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

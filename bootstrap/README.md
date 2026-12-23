@@ -32,6 +32,7 @@ Run from a trusted PowerShell 7 workstation. The former OVH node and all cluster
 | `aurastream2` | `aurastream2-secrets` | See `apps/aurastream2/README.md` | App-specific instructions in README |
 | `granko` | `ghcr-pull` | `.dockerconfigjson` | `pwsh bootstrap/ghcr-pull-secret.ps1` (all four namespaces at once) |
 | `granko` | `granko-db` | `POSTGRES_PASSWORD` | Operator; used by Postgres and API |
+| `umami` | `umami` | `POSTGRES_PASSWORD`, `APP_SECRET`, `TWO_FACTOR_ENCRYPTION_KEY` | `pwsh tools/umami/bootstrap.ps1`, after the Application syncs (`apps/umami/README.md`) |
 | `monitoring` | `grafana-admin` | `admin-user`, `admin-password` | Operator-generated credentials |
 | `argocd` | `argocd-secret` | `oidc.zitadel.clientSecret` | ZITADEL Argo CD OIDC client; enter out of band |
 | `monitoring` | `alertmanager-ntfy` | `url` | Operator notification URL, see `tools/alertmanager-ntfy` |
