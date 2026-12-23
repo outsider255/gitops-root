@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory)][string] $NewIp,
     [string[]] $Hostnames = @(
         'api.najtanszaplansza.pl', 'login.najtanszaplansza.pl',
-        'identity.stocznia.dev', 'argocd.stocznia.dev', 'grafana.stocznia.dev',
+        'identity.stocznia.dev', 'argocd.stocznia.dev', 'grafana.stocznia.dev', 'umami.stocznia.dev',
         'aurastream.stocznia.dev', 'api.granko.party'
     ),
     [switch] $Preview

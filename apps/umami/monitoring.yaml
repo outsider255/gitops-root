@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: umami
+  namespace: umami
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: umami
+      rules:
+        - alert: UmamiDown
+          expr: kube_deployment_status_replicas_available{namespace="umami",deployment="umami"} < 1
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: Umami has no available replica, so visits are not being counted

@@ -12,3 +12,7 @@ spec:
         exposedPort: 80
       websecure:
         exposedPort: 443
+    # Keeps visitors' real addresses; the default (Cluster) replaces them with the node's own.
+    service:
+      spec:
+        externalTrafficPolicy: Local
