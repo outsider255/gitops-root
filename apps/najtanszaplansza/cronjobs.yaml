@@ -748,7 +748,9 @@ metadata:
   namespace: najtanszaplansza
 spec:
   # Onboarded 2026-12-23: ~3,300 product pages (sitemap), about 1 h. Durations are estimates.
-  suspend: false
+  # Suspended 2026-12-25: the shop answers 403 after about 199 product pages, so a full round
+  # would take 17 nights. Resume once the shop raises the limit or gives us a product file.
+  suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over 01:00 should skip a badly-missed slot rather than
