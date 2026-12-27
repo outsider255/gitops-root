@@ -48,6 +48,13 @@ spec:
                     secretKeyRef:
                       name: najtanszaplansza-typesafe
                       key: TYPESAFE_API_KEY
+                # Needed once a record version is active; without the Secret the job still starts.
+                - name: ANTHROPIC_API_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: najtanszaplansza-anthropic
+                      key: ANTHROPIC_API_KEY
+                      optional: true
               resources:
                 requests: { cpu: 100m, memory: 256Mi }
                 limits: { cpu: "1", memory: 1Gi }

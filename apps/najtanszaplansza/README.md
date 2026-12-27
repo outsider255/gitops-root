@@ -9,6 +9,8 @@ Required Secrets in namespace `najtanszaplansza`:
 - `najtanszaplansza-db`: `POSTGRES_PASSWORD` and `PLANSZOMAT_DB`.
 - `najtanszaplansza-identity`: `ZITADEL_ISSUER`, `OIDC_AUDIENCE`, and `ZITADEL_ROLE_CLAIM`.
 - `najtanszaplansza-typesafe`: `TYPESAFE_API_KEY` (catalog-nightly, Jev family judge).
+- `najtanszaplansza-anthropic`: `ANTHROPIC_API_KEY` (catalog-nightly reads new offers). Created by
+  `najtanszaplansza/scripts/bootstrap-anthropic-secret.ps1`; required once a record version is active.
 - `najtanszaplansza-backup`: R2 endpoint and access key (backup and restore-test CronJobs). Created by
   `najtanszaplansza/scripts/bootstrap-backup-secret.ps1`; the token can be re-issued in Cloudflare.
 
