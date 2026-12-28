@@ -1090,6 +1090,241 @@ spec:
                 limits:
                   memory: 1Gi
 ---
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: crawl-kartonada
+  namespace: najtanszaplansza
+spec:
+  # Onboarded 2026-12-28: ~200 product pages (sitemap), about 6 min. Durations are estimates.
+  suspend: false
+  timeZone: Etc/UTC
+  schedule: "0 1 * * *"
+  # A node/controller outage over the start time should skip a badly-missed slot rather than
+  # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
+  # a delayed crawl landing on top of match or publish-issue would scramble the night.
+  startingDeadlineSeconds: 900
+  # A crawl that overruns into the next night must not have a second copy
+  # started on top of it.
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      # Finished jobs (and their pods) go after a day: KubeJobFailed fires for as long as a
+      # failed Job exists, so kept failures re-alerted for weeks. A day still leaves the log.
+      ttlSecondsAfterFinished: 86400
+      # Kubernetes defaults to 6 retries. This project honours each shop's Crawl-delay
+      # everywhere else; six unattended retries against a shop that may already be
+      # rate-limiting or rejecting us would undo that.
+      backoffLimit: 1
+      # A full rebel crawl is about six hours today; seven bounds a genuinely wedged
+      # crawl (stuck pod, unresponsive shop) without killing a slow-but-working one.
+      activeDeadlineSeconds: 25200
+      template:
+        spec:
+          restartPolicy: OnFailure
+          imagePullSecrets:
+            - name: ghcr-pull
+          containers:
+            - name: cli
+              image: ghcr.io/outsider255/najtanszaplansza-cli:5a4fb3693ef9e0f1e8b5f875d575d2636cdaac49
+              args: ["crawl", "kartonada"]
+              env:
+                - name: PLANSZOMAT_DB
+                  valueFrom:
+                    secretKeyRef:
+                      name: najtanszaplansza-db
+                      key: PLANSZOMAT_DB
+              # Starting point, not measured: a crawl holds shop pages in memory while
+              # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
+              # retrying cannot resolve. Check actual usage after the first night and
+              # adjust.
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  memory: 1Gi
+---
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: crawl-przyczolek
+  namespace: najtanszaplansza
+spec:
+  # Onboarded 2026-12-28: ~8,700 product pages (sitemap), about 4 h. It starts an hour before the
+  # other shops to finish before publish-issue at 05:00. Durations are estimates.
+  suspend: false
+  timeZone: Etc/UTC
+  schedule: "0 0 * * *"
+  # A node/controller outage over the start time should skip a badly-missed slot rather than
+  # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
+  # a delayed crawl landing on top of match or publish-issue would scramble the night.
+  startingDeadlineSeconds: 900
+  # A crawl that overruns into the next night must not have a second copy
+  # started on top of it.
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      # Finished jobs (and their pods) go after a day: KubeJobFailed fires for as long as a
+      # failed Job exists, so kept failures re-alerted for weeks. A day still leaves the log.
+      ttlSecondsAfterFinished: 86400
+      # Kubernetes defaults to 6 retries. This project honours each shop's Crawl-delay
+      # everywhere else; six unattended retries against a shop that may already be
+      # rate-limiting or rejecting us would undo that.
+      backoffLimit: 1
+      # A full rebel crawl is about six hours today; seven bounds a genuinely wedged
+      # crawl (stuck pod, unresponsive shop) without killing a slow-but-working one.
+      activeDeadlineSeconds: 25200
+      template:
+        spec:
+          restartPolicy: OnFailure
+          imagePullSecrets:
+            - name: ghcr-pull
+          containers:
+            - name: cli
+              image: ghcr.io/outsider255/najtanszaplansza-cli:5a4fb3693ef9e0f1e8b5f875d575d2636cdaac49
+              args: ["crawl", "przyczolek"]
+              env:
+                - name: PLANSZOMAT_DB
+                  valueFrom:
+                    secretKeyRef:
+                      name: najtanszaplansza-db
+                      key: PLANSZOMAT_DB
+              # Starting point, not measured: a crawl holds shop pages in memory while
+              # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
+              # retrying cannot resolve. Check actual usage after the first night and
+              # adjust.
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  memory: 1Gi
+---
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: crawl-flamberg
+  namespace: najtanszaplansza
+spec:
+  # Onboarded 2026-12-28: ~4,500 product pages (category listings), about 2.5 h. Suspended until the
+  # daily matcher has read the offers of kartonada and przyczolek (2,000 a day). Durations are estimates.
+  suspend: true
+  timeZone: Etc/UTC
+  schedule: "0 1 * * *"
+  # A node/controller outage over the start time should skip a badly-missed slot rather than
+  # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
+  # a delayed crawl landing on top of match or publish-issue would scramble the night.
+  startingDeadlineSeconds: 900
+  # A crawl that overruns into the next night must not have a second copy
+  # started on top of it.
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      # Finished jobs (and their pods) go after a day: KubeJobFailed fires for as long as a
+      # failed Job exists, so kept failures re-alerted for weeks. A day still leaves the log.
+      ttlSecondsAfterFinished: 86400
+      # Kubernetes defaults to 6 retries. This project honours each shop's Crawl-delay
+      # everywhere else; six unattended retries against a shop that may already be
+      # rate-limiting or rejecting us would undo that.
+      backoffLimit: 1
+      # A full rebel crawl is about six hours today; seven bounds a genuinely wedged
+      # crawl (stuck pod, unresponsive shop) without killing a slow-but-working one.
+      activeDeadlineSeconds: 25200
+      template:
+        spec:
+          restartPolicy: OnFailure
+          imagePullSecrets:
+            - name: ghcr-pull
+          containers:
+            - name: cli
+              image: ghcr.io/outsider255/najtanszaplansza-cli:5a4fb3693ef9e0f1e8b5f875d575d2636cdaac49
+              args: ["crawl", "flamberg"]
+              env:
+                - name: PLANSZOMAT_DB
+                  valueFrom:
+                    secretKeyRef:
+                      name: najtanszaplansza-db
+                      key: PLANSZOMAT_DB
+              # Starting point, not measured: a crawl holds shop pages in memory while
+              # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
+              # retrying cannot resolve. Check actual usage after the first night and
+              # adjust.
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  memory: 1Gi
+---
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: crawl-wargamer
+  namespace: najtanszaplansza
+spec:
+  # Onboarded 2026-12-28: ~7,800 product pages (519 listing pages), about 4 h, so it starts an hour before
+  # the other shops. Suspended until the daily matcher has caught up, after flamberg. Durations are estimates.
+  suspend: true
+  timeZone: Etc/UTC
+  schedule: "0 0 * * *"
+  # A node/controller outage over the start time should skip a badly-missed slot rather than
+  # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
+  # a delayed crawl landing on top of match or publish-issue would scramble the night.
+  startingDeadlineSeconds: 900
+  # A crawl that overruns into the next night must not have a second copy
+  # started on top of it.
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      # Finished jobs (and their pods) go after a day: KubeJobFailed fires for as long as a
+      # failed Job exists, so kept failures re-alerted for weeks. A day still leaves the log.
+      ttlSecondsAfterFinished: 86400
+      # Kubernetes defaults to 6 retries. This project honours each shop's Crawl-delay
+      # everywhere else; six unattended retries against a shop that may already be
+      # rate-limiting or rejecting us would undo that.
+      backoffLimit: 1
+      # A full rebel crawl is about six hours today; seven bounds a genuinely wedged
+      # crawl (stuck pod, unresponsive shop) without killing a slow-but-working one.
+      activeDeadlineSeconds: 25200
+      template:
+        spec:
+          restartPolicy: OnFailure
+          imagePullSecrets:
+            - name: ghcr-pull
+          containers:
+            - name: cli
+              image: ghcr.io/outsider255/najtanszaplansza-cli:5a4fb3693ef9e0f1e8b5f875d575d2636cdaac49
+              args: ["crawl", "wargamer"]
+              env:
+                - name: PLANSZOMAT_DB
+                  valueFrom:
+                    secretKeyRef:
+                      name: najtanszaplansza-db
+                      key: PLANSZOMAT_DB
+              # Starting point, not measured: a crawl holds shop pages in memory while
+              # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
+              # retrying cannot resolve. Check actual usage after the first night and
+              # adjust.
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  memory: 1Gi
+---
 apiVersion: batch/v1
 kind: CronJob
 metadata:
