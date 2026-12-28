@@ -52,6 +52,16 @@ spec:
                 secretKeyRef:
                   name: najtanszaplansza-identity
                   key: ZITADEL_ROLE_CLAIM
+            # Only our own site may read the API. "false" only logs callers without a key; switch to
+            # "true" once the log shows none of ours, and drop `optional` with it.
+            - name: PLANSZOMAT_API_KEYS
+              valueFrom:
+                secretKeyRef:
+                  name: najtanszaplansza-api-key
+                  key: PLANSZOMAT_API_KEYS
+                  optional: true
+            - name: PLANSZOMAT_API_KEY_REQUIRED
+              value: "false"
           # TCP, not HTTP: there is no /health route, and probing /deals would run a
           # real database query every period for nothing.
           readinessProbe:
