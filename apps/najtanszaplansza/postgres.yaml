@@ -56,6 +56,17 @@ spec:
       containers:
         - name: postgres
           image: postgres:16-alpine
+          # The default 128MB cache held a fraction of a 3 GB database: 35% of table reads
+          # missed it (2026-12-28). effective_cache_size only informs the planner; keep it
+          # below the memory limit, because the page cache counts towards that limit.
+          args:
+            - -c
+            - shared_buffers=2GB
+            - -c
+            - effective_cache_size=4GB
+            # Each crawl holds one connection and over seventy run at once; the default is 100.
+            - -c
+            - max_connections=200
           ports:
             - containerPort: 5432
               name: postgres
@@ -100,15 +111,14 @@ spec:
             initialDelaySeconds: 30
             periodSeconds: 30
             failureThreshold: 5
-          # Sized for many concurrent crawlers: shared_buffers (128Mi) plus one backend
-          # per connection. A night of 10-15 shops crawling at once is ~30 connections,
-          # each with work_mem headroom, projecting ~550Mi peak — 1Gi left no margin.
+          # shared_buffers (2Gi) plus one backend per connection, over seventy on a crawl
+          # night; the rest of the limit is page cache.
           resources:
             requests:
               cpu: 100m
-              memory: 512Mi
+              memory: 3Gi
             limits:
-              memory: 2Gi
+              memory: 6Gi
   volumeClaimTemplates:
     - metadata:
         name: postgres-data
