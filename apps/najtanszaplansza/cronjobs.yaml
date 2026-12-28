@@ -2491,8 +2491,8 @@ metadata:
   name: crawl-kruk
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~590 product pages, about 15 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~590 product pages, about 15 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
@@ -2545,68 +2545,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: crawl-muduko
-  namespace: najtanszaplansza
-spec:
-  # Added 2026-12-28, waits for the server check: ~130 product pages, about 5 min. Durations are estimates.
-  suspend: true
-  timeZone: Etc/UTC
-  schedule: "0 1 * * *"
-  # A node/controller outage over the start time should skip a badly-missed slot rather than
-  # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
-  # a delayed crawl landing on top of match or publish-issue would scramble the night.
-  startingDeadlineSeconds: 900
-  # A crawl that overruns into the next night must not have a second copy
-  # started on top of it.
-  concurrencyPolicy: Forbid
-  successfulJobsHistoryLimit: 1
-  failedJobsHistoryLimit: 1
-  jobTemplate:
-    spec:
-      # Finished jobs (and their pods) go after a day: KubeJobFailed fires for as long as a
-      # failed Job exists, so kept failures re-alerted for weeks. A day still leaves the log.
-      ttlSecondsAfterFinished: 86400
-      # Kubernetes defaults to 6 retries. This project honours each shop's Crawl-delay
-      # everywhere else; six unattended retries against a shop that may already be
-      # rate-limiting or rejecting us would undo that.
-      backoffLimit: 1
-      # A full rebel crawl is about six hours today; seven bounds a genuinely wedged
-      # crawl (stuck pod, unresponsive shop) without killing a slow-but-working one.
-      activeDeadlineSeconds: 25200
-      template:
-        spec:
-          restartPolicy: OnFailure
-          imagePullSecrets:
-            - name: ghcr-pull
-          containers:
-            - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:381b2bc05f3c7d8754d309d3b34d7a7922978d47
-              args: ["crawl", "muduko"]
-              env:
-                - name: PLANSZOMAT_DB
-                  valueFrom:
-                    secretKeyRef:
-                      name: najtanszaplansza-db
-                      key: PLANSZOMAT_DB
-              # Starting point, not measured: a crawl holds shop pages in memory while
-              # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
-              # retrying cannot resolve. Check actual usage after the first night and
-              # adjust.
-              resources:
-                requests:
-                  cpu: 100m
-                  memory: 256Mi
-                limits:
-                  memory: 1Gi
----
-apiVersion: batch/v1
-kind: CronJob
-metadata:
   name: crawl-granna
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~110 product pages, about 5 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~110 product pages, about 5 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
@@ -2662,8 +2605,8 @@ metadata:
   name: crawl-panmysza
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~6,500 product pages, about 2 h 20. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~6,500 product pages, about 2 h 20. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
@@ -2719,8 +2662,8 @@ metadata:
   name: crawl-merfolk
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~2,200 product pages, about 1 h 10. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~2,200 product pages, about 1 h 10. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
@@ -2776,8 +2719,8 @@ metadata:
   name: crawl-onyks
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~560 product pages, about 15 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~560 product pages, about 15 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
@@ -2833,7 +2776,7 @@ metadata:
   name: crawl-zahoryzont
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~40 product pages, about 5 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~40 product pages, about 5 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -2890,7 +2833,7 @@ metadata:
   name: crawl-rone
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~40 product pages, about 5 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~40 product pages, about 5 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -2947,7 +2890,7 @@ metadata:
   name: crawl-slavdom
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~40 product pages, about 5 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~40 product pages, about 5 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3004,8 +2947,8 @@ metadata:
   name: crawl-awakenrealms
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~120 product pages, about 5 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~120 product pages, about 5 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
@@ -3061,7 +3004,7 @@ metadata:
   name: crawl-ogrygames
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~150 product pages, about 5 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~150 product pages, about 5 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3118,7 +3061,7 @@ metadata:
   name: crawl-pokegemcollector
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~160 product pages, about 5 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~160 product pages, about 5 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3175,7 +3118,7 @@ metadata:
   name: crawl-tcghub
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~290 product pages, about 5 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~290 product pages, about 5 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3232,7 +3175,7 @@ metadata:
   name: crawl-colligere
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~270 product pages, about 10 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~270 product pages, about 10 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3289,7 +3232,7 @@ metadata:
   name: crawl-gamingforge
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~380 product pages, about 10 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~380 product pages, about 10 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3346,7 +3289,7 @@ metadata:
   name: crawl-chochliki
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~410 product pages, about 10 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~410 product pages, about 10 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3403,7 +3346,7 @@ metadata:
   name: crawl-pokecollect
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~450 product pages, about 10 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~450 product pages, about 10 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3460,7 +3403,7 @@ metadata:
   name: crawl-taktykaistrategia
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~480 product pages, about 10 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~480 product pages, about 10 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3517,7 +3460,7 @@ metadata:
   name: crawl-alpakagra
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~600 product pages, about 15 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~600 product pages, about 15 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3574,7 +3517,7 @@ metadata:
   name: crawl-tcglove
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~700 product pages, about 15 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~700 product pages, about 15 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3631,7 +3574,7 @@ metadata:
   name: crawl-time4magic
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~760 product pages, about 15 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~760 product pages, about 15 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3688,7 +3631,7 @@ metadata:
   name: crawl-redraft
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~800 product pages, about 20 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~800 product pages, about 20 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3745,7 +3688,7 @@ metadata:
   name: crawl-juniorkurczak
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~510 product pages, about 20 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~510 product pages, about 20 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3802,7 +3745,7 @@ metadata:
   name: crawl-lootquest
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~1,800 product pages, about 30 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~1,800 product pages, about 30 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3859,7 +3802,7 @@ metadata:
   name: crawl-24hobby
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~1,700 product pages, about 45 min. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~1,700 product pages, about 45 min. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3916,7 +3859,7 @@ metadata:
   name: crawl-futurex
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~2,900 product pages, about 1 h. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~2,900 product pages, about 1 h. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -3973,7 +3916,7 @@ metadata:
   name: crawl-maginarium
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~2,600 product pages, about 1 h 10. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~2,600 product pages, about 1 h 10. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -4030,7 +3973,7 @@ metadata:
   name: crawl-moriongames
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~5,700 product pages, about 1 h 50. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~5,700 product pages, about 1 h 50. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -4087,7 +4030,7 @@ metadata:
   name: crawl-warfactory
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~2,500 product pages, about 2 h. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~2,500 product pages, about 2 h. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -4144,7 +4087,7 @@ metadata:
   name: crawl-paladynat
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~5,500 product pages, about 2 h 30. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~5,500 product pages, about 2 h 30. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
@@ -4201,7 +4144,7 @@ metadata:
   name: crawl-canislupus
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~9,300 product pages, about 3 h 50. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~9,300 product pages, about 3 h 50. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 0 * * *"
@@ -4258,7 +4201,7 @@ metadata:
   name: crawl-battlestash
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~2,600 product pages, about 3 h 50. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~2,600 product pages, about 3 h 50. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 0 * * *"
@@ -4315,7 +4258,7 @@ metadata:
   name: crawl-strefamarzen
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for the server check: ~10,300 product pages, about 4 h 50. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~10,300 product pages, about 4 h 50. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
   schedule: "0 23 * * *"
