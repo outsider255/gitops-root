@@ -14,13 +14,14 @@ spec:
   groups:
     - name: najtanszaplansza
       rules:
-        # Every najtanszaplansza CronJob except the monthly restore test runs daily. A wedged Job
+        # Every najtanszaplansza CronJob except the monthly restore test and the weekly
+        # check-shipping runs daily. A wedged Job
         # under concurrencyPolicy: Forbid, or a missed start window, shows up only here.
         - alert: najtanszaplanszaCronJobStale
           expr: |
             (
               time() - max by (namespace, cronjob) (
-                kube_cronjob_status_last_successful_time{namespace="najtanszaplansza",cronjob!="najtanszaplansza-restore-test"}
+                kube_cronjob_status_last_successful_time{namespace="najtanszaplansza",cronjob!~"najtanszaplansza-restore-test|check-shipping"}
               ) > 26 * 60 * 60
             )
               unless on (namespace, cronjob)

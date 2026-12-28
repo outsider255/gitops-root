@@ -1,4 +1,4 @@
-# UTC sequence: check-categories 00:30; crawls 01:00; catalog-nightly 04:00 (in
+# UTC sequence (check-shipping only on Mondays, 06:00): check-categories 00:30; crawls 01:00; catalog-nightly 04:00 (in
 # catalog-nightly.yaml); check-matches 04:15; publish-issue 05:00.
 # The crawls run as independent parallel pods (~100-160Mi each), so the node (32Gi) and
 # Postgres carry them all at once; the 3h gap to catalog-nightly absorbs a slow crawl.
@@ -58,6 +58,43 @@ spec:
                     secretKeyRef:
                       name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  memory: 1Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: check-shipping
+  namespace: najtanszaplansza
+spec:
+  suspend: false
+  timeZone: Etc/UTC
+  # Weekly, after the night's jobs: one or two delivery pages per shop. It fails when a shop's page
+  # no longer says what our rates were copied from; the log names the shop, the page and the words.
+  schedule: "0 6 * * 1"
+  startingDeadlineSeconds: 3600
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 86400
+      activeDeadlineSeconds: 1800
+      # A changed page is a finding, not a crash: fail once and keep the pod so its log stays readable.
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          imagePullSecrets:
+            - name: ghcr-pull
+          containers:
+            - name: cli
+              image: ghcr.io/outsider255/najtanszaplansza-cli:fc7785e0676a1a491af32d47d79ca54dd0c55d5a
+              args: ["check-shipping"]
               resources:
                 requests:
                   cpu: 100m
