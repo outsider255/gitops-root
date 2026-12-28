@@ -1333,9 +1333,7 @@ metadata:
   namespace: najtanszaplansza
 spec:
   # Onboarded 2026-12-28: ~130 product pages, under 10 min. Durations are estimates.
-  # Suspended until the daily matcher on the owner's PC (2,000 offers a day) has caught up;
-  # shops are switched on a few at a time.
-  suspend: true
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
@@ -1393,9 +1391,7 @@ metadata:
   namespace: najtanszaplansza
 spec:
   # Onboarded 2026-12-28: ~75 product pages, under 5 min. Durations are estimates.
-  # Suspended until the daily matcher on the owner's PC (2,000 offers a day) has caught up;
-  # shops are switched on a few at a time.
-  suspend: true
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
@@ -1453,9 +1449,7 @@ metadata:
   namespace: najtanszaplansza
 spec:
   # Onboarded 2026-12-28: ~1,000 product pages, about 30 min. Durations are estimates.
-  # Suspended until the daily matcher on the owner's PC (2,000 offers a day) has caught up;
-  # shops are switched on a few at a time.
-  suspend: true
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
@@ -1513,9 +1507,7 @@ metadata:
   namespace: najtanszaplansza
 spec:
   # Onboarded 2026-12-28: ~40 product pages, under 5 min. Durations are estimates.
-  # Suspended until the daily matcher on the owner's PC (2,000 offers a day) has caught up;
-  # shops are switched on a few at a time.
-  suspend: true
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
@@ -1573,9 +1565,7 @@ metadata:
   namespace: najtanszaplansza
 spec:
   # Onboarded 2026-12-28: ~250 product pages by category, about 10 min. Durations are estimates.
-  # Suspended until the daily matcher on the owner's PC (2,000 offers a day) has caught up;
-  # shops are switched on a few at a time.
-  suspend: true
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
@@ -1633,9 +1623,7 @@ metadata:
   namespace: najtanszaplansza
 spec:
   # Onboarded 2026-12-28: ~280 product pages, about 10 min. Durations are estimates.
-  # Suspended until the daily matcher on the owner's PC (2,000 offers a day) has caught up;
-  # shops are switched on a few at a time.
-  suspend: true
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
@@ -1693,9 +1681,7 @@ metadata:
   namespace: najtanszaplansza
 spec:
   # Onboarded 2026-12-28: ~240 product pages, under 10 min. Durations are estimates.
-  # Suspended until the daily matcher on the owner's PC (2,000 offers a day) has caught up;
-  # shops are switched on a few at a time.
-  suspend: true
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
@@ -1753,9 +1739,7 @@ metadata:
   namespace: najtanszaplansza
 spec:
   # Onboarded 2026-12-28: ~850 product pages, about 25 min. Durations are estimates.
-  # Suspended until the daily matcher on the owner's PC (2,000 offers a day) has caught up;
-  # shops are switched on a few at a time.
-  suspend: true
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
