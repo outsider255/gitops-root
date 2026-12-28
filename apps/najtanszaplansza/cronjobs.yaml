@@ -2776,10 +2776,10 @@ metadata:
   name: crawl-zahoryzont
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~40 product pages, about 5 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~40 product pages, about 5 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -2833,10 +2833,10 @@ metadata:
   name: crawl-rone
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~40 product pages, about 5 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~40 product pages, about 5 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -2890,10 +2890,10 @@ metadata:
   name: crawl-slavdom
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~40 product pages, about 5 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~40 product pages, about 5 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3004,10 +3004,10 @@ metadata:
   name: crawl-ogrygames
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~150 product pages, about 5 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~150 product pages, about 5 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3061,10 +3061,10 @@ metadata:
   name: crawl-pokegemcollector
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~160 product pages, about 5 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~160 product pages, about 5 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3118,10 +3118,10 @@ metadata:
   name: crawl-tcghub
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~290 product pages, about 5 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~290 product pages, about 5 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3175,10 +3175,10 @@ metadata:
   name: crawl-colligere
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~270 product pages, about 10 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~270 product pages, about 10 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3232,10 +3232,10 @@ metadata:
   name: crawl-gamingforge
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~380 product pages, about 10 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~380 product pages, about 10 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3289,10 +3289,10 @@ metadata:
   name: crawl-chochliki
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~410 product pages, about 10 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~410 product pages, about 10 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3346,10 +3346,10 @@ metadata:
   name: crawl-pokecollect
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~450 product pages, about 10 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~450 product pages, about 10 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3403,10 +3403,10 @@ metadata:
   name: crawl-taktykaistrategia
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~480 product pages, about 10 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~480 product pages, about 10 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3460,10 +3460,10 @@ metadata:
   name: crawl-alpakagra
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~600 product pages, about 15 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~600 product pages, about 15 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3517,10 +3517,10 @@ metadata:
   name: crawl-tcglove
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~700 product pages, about 15 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~700 product pages, about 15 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3574,10 +3574,10 @@ metadata:
   name: crawl-time4magic
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~760 product pages, about 15 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~760 product pages, about 15 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3631,10 +3631,10 @@ metadata:
   name: crawl-redraft
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~800 product pages, about 20 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~800 product pages, about 20 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3688,10 +3688,10 @@ metadata:
   name: crawl-juniorkurczak
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~510 product pages, about 20 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~510 product pages, about 20 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3745,10 +3745,10 @@ metadata:
   name: crawl-lootquest
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~1,800 product pages, about 30 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~1,800 product pages, about 30 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3802,10 +3802,10 @@ metadata:
   name: crawl-24hobby
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~1,700 product pages, about 45 min. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~1,700 product pages, about 45 min. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3859,10 +3859,10 @@ metadata:
   name: crawl-futurex
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~2,900 product pages, about 1 h. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~2,900 product pages, about 1 h. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3916,10 +3916,10 @@ metadata:
   name: crawl-maginarium
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~2,600 product pages, about 1 h 10. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~2,600 product pages, about 1 h 10. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -3973,10 +3973,10 @@ metadata:
   name: crawl-moriongames
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~5,700 product pages, about 1 h 50. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~5,700 product pages, about 1 h 50. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -4030,10 +4030,10 @@ metadata:
   name: crawl-warfactory
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~2,500 product pages, about 2 h. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~2,500 product pages, about 2 h. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -4087,10 +4087,10 @@ metadata:
   name: crawl-paladynat
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~5,500 product pages, about 2 h 30. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~5,500 product pages, about 2 h 30. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
-  schedule: "0 1 * * *"
+  schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
@@ -4144,8 +4144,8 @@ metadata:
   name: crawl-canislupus
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~9,300 product pages, about 3 h 50. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~9,300 product pages, about 3 h 50. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 0 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
@@ -4201,8 +4201,8 @@ metadata:
   name: crawl-battlestash
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~2,600 product pages, about 4 h 55. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~2,600 product pages, about 4 h 55. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 23 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
@@ -4258,8 +4258,8 @@ metadata:
   name: crawl-strefamarzen
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~10,300 product pages, about 4 h 50. Durations are estimates.
-  suspend: true
+  # Added 2026-12-28, ~10,300 product pages, about 4 h 50. Durations are estimates.
+  suspend: false
   timeZone: Etc/UTC
   schedule: "0 23 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
