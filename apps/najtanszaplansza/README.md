@@ -8,6 +8,8 @@ Required Secrets in namespace `najtanszaplansza`:
 - `ghcr-pull`: registry credentials used by every application workload.
 - `najtanszaplansza-db`: `POSTGRES_PASSWORD` and `PLANSZOMAT_DB`.
 - `najtanszaplansza-identity`: `ZITADEL_ISSUER`, `OIDC_AUDIENCE`, and `ZITADEL_ROLE_CLAIM`.
+- `najtanszaplansza-api-key`: `PLANSZOMAT_API_KEYS`, the keys our own site and the owner's computer read the
+  API with. Created and replaced by `Planszomat/scripts/api-key.ps1`.
 - `najtanszaplansza-typesafe`: `TYPESAFE_API_KEY` (catalog-nightly, Jev family judge).
 - `najtanszaplansza-backup`: R2 endpoint and access key (backup and restore-test CronJobs). Created by
   `najtanszaplansza/scripts/bootstrap-backup-secret.ps1`; the token can be re-issued in Cloudflare.
