@@ -4201,10 +4201,10 @@ metadata:
   name: crawl-battlestash
   namespace: najtanszaplansza
 spec:
-  # Added 2026-12-28, waits for its turn: ~2,600 product pages, about 3 h 50. Durations are estimates.
+  # Added 2026-12-28, waits for its turn: ~2,600 product pages, about 4 h 55. Durations are estimates.
   suspend: true
   timeZone: Etc/UTC
-  schedule: "0 0 * * *"
+  schedule: "0 23 * * *"
   # A node/controller outage over the start time should skip a badly-missed slot rather than
   # fire it late — concurrencyPolicy: Forbid only stops a job overlapping itself, and
   # a delayed crawl landing on top of match or publish-issue would scramble the night.
