@@ -25,7 +25,7 @@ spec:
         - name: ghcr-pull
       containers:
         - name: api
-          image: ghcr.io/outsider255/najtanszaplansza-api:fc7785e0676a1a491af32d47d79ca54dd0c55d5a
+          image: ghcr.io/outsider255/najtanszaplansza-api:6fb4147a3cd223bf70ae92bf59e6a2dd568dfdb6
           ports:
             - containerPort: 8080
               name: http
