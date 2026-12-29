@@ -1,5 +1,5 @@
 # UTC sequence (check-shipping only on Mondays, 06:00): check-categories 00:30; crawls 01:00; catalog-nightly 04:00 (in
-# catalog-nightly.yaml); check-matches 04:15; publish-issue 05:00.
+# catalog-nightly.yaml); check-matches 04:15; check-assignments 04:30; publish-issue 05:00.
 # The crawls run as independent parallel pods (~100-160Mi each), so the node (32Gi) and
 # Postgres carry them all at once; the 3h gap to catalog-nightly absorbs a slow crawl.
 # Order is load-bearing: catalog-nightly places the night's new offers before
@@ -135,6 +135,52 @@ spec:
             - name: cli
               image: ghcr.io/outsider255/najtanszaplansza-cli:e0b42b1f8f90bb26041a56035c1731c7af25486b
               args: ["check-matches"]
+              env:
+                - name: PLANSZOMAT_DB
+                  valueFrom:
+                    secretKeyRef:
+                      name: najtanszaplansza-db
+                      key: PLANSZOMAT_DB
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  memory: 1Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: check-assignments
+  namespace: najtanszaplansza
+spec:
+  # Fails, and so alerts, when a shop's prices as a whole are far from everyone else's: on
+  # 2026-12-29 warfactory's euros were saved as złoty and nobody noticed. Reads only.
+  suspend: false
+  # A 10-minute start window plus a 10-minute deadline ends by 04:50, before publish.
+  schedule: "30 4 * * *"
+  timeZone: Etc/UTC
+  startingDeadlineSeconds: 600
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      # Finished jobs (and their pods) go after a day: KubeJobFailed fires for as long as a
+      # failed Job exists, so kept failures re-alerted for weeks. A day still leaves the log.
+      ttlSecondsAfterFinished: 86400
+      activeDeadlineSeconds: 600
+      # A shop with wrong prices is a finding, not a crash: fail once and keep the pod so its log stays readable.
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          imagePullSecrets:
+            - name: ghcr-pull
+          containers:
+            - name: cli
+              image: ghcr.io/outsider255/najtanszaplansza-cli:e0b42b1f8f90bb26041a56035c1731c7af25486b
+              args: ["check-assignments"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
