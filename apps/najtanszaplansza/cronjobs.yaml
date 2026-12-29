@@ -1,5 +1,5 @@
 # UTC sequence (check-shipping only on Mondays, 06:00): check-categories 00:30; crawls 01:00; catalog-nightly 04:00 (in
-# catalog-nightly.yaml); check-matches 04:15; publish-issue 05:00.
+# catalog-nightly.yaml); check-matches 04:15; read-announcements 04:30; publish-issue 05:00.
 # The crawls run as independent parallel pods (~100-160Mi each), so the node (32Gi) and
 # Postgres carry them all at once; the 3h gap to catalog-nightly absorbs a slow crawl.
 # Order is load-bearing: catalog-nightly places the night's new offers before
@@ -4509,6 +4509,50 @@ spec:
               # parsing HTML. If 1Gi is tight it gets OOMKilled, feeding a failure that
               # retrying cannot resolve. Check actual usage after the first night and
               # adjust.
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  memory: 1Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: read-announcements
+  namespace: najtanszaplansza
+spec:
+  # Publishers' own release plans for /zapowiedzi. Before publish-issue, so the issue and the
+  # home page show today's dates. One run takes about two minutes: Galakta asks for 90 s between pages.
+  suspend: false
+  timeZone: Etc/UTC
+  schedule: "30 4 * * *"
+  startingDeadlineSeconds: 900
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 86400
+      activeDeadlineSeconds: 900
+      # It fails once, and so alerts, when a publisher cannot be read two nights running or a plan
+      # that a person has to read has changed. The log names it; a retry would not help.
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          imagePullSecrets:
+            - name: ghcr-pull
+          containers:
+            - name: cli
+              image: ghcr.io/outsider255/najtanszaplansza-cli:130642db500bc8ee4696050a6d4309b38e54ae0e
+              args: ["read-announcements"]
+              env:
+                - name: PLANSZOMAT_DB
+                  valueFrom:
+                    secretKeyRef:
+                      name: najtanszaplansza-db
+                      key: PLANSZOMAT_DB
               resources:
                 requests:
                   cpu: 100m
