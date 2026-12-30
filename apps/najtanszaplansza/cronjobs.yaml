@@ -4545,7 +4545,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:130642db500bc8ee4696050a6d4309b38e54ae0e
+              image: ghcr.io/outsider255/najtanszaplansza-cli:fecacfa57aabf10c4534f9daafc9fba7b0c68cfd
               args: ["read-announcements"]
               env:
                 - name: PLANSZOMAT_DB
