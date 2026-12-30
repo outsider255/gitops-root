@@ -48,7 +48,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               # Queues category_review rows for the local review-categories CLI, which
               # rewrites the shop config in git; this job never changes crawl scope itself.
               args: ["check-categories"]
@@ -93,7 +93,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["check-shipping"]
               resources:
                 requests:
@@ -133,7 +133,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["check-matches"]
               env:
                 - name: PLANSZOMAT_DB
@@ -185,7 +185,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "rebel"]
               env:
                 - name: PLANSZOMAT_DB
@@ -241,7 +241,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "planszostrefa"]
               env:
                 - name: PLANSZOMAT_DB
@@ -298,7 +298,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "grybezpradu"]
               env:
                 - name: PLANSZOMAT_DB
@@ -355,7 +355,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "3trolle"]
               env:
                 - name: PLANSZOMAT_DB
@@ -412,7 +412,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "xjoy"]
               env:
                 - name: PLANSZOMAT_DB
@@ -469,7 +469,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "graszki"]
               env:
                 - name: PLANSZOMAT_DB
@@ -526,7 +526,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "abondegames"]
               env:
                 - name: PLANSZOMAT_DB
@@ -584,7 +584,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "planszownia"]
               env:
                 - name: PLANSZOMAT_DB
@@ -642,7 +642,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "dragonus"]
               env:
                 - name: PLANSZOMAT_DB
@@ -700,7 +700,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "planszomania"]
               env:
                 - name: PLANSZOMAT_DB
@@ -758,7 +758,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "granaczas"]
               env:
                 - name: PLANSZOMAT_DB
@@ -818,7 +818,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "am76"]
               env:
                 - name: PLANSZOMAT_DB
@@ -876,7 +876,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "czerwonatwierdza"]
               env:
                 - name: PLANSZOMAT_DB
@@ -934,7 +934,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "dragoneye"]
               env:
                 - name: PLANSZOMAT_DB
@@ -992,7 +992,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "gryplanszowe24"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1050,7 +1050,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "stajniagier"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1108,7 +1108,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "turlanki"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1166,7 +1166,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "kartonada"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1225,7 +1225,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "przyczolek"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1284,7 +1284,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "flamberg"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1343,7 +1343,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "wargamer"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1401,7 +1401,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "alisgames"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1459,7 +1459,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "lucrum"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1517,7 +1517,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "portalgames"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1575,7 +1575,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "stinger"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1633,7 +1633,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "copernicus"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1691,7 +1691,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "gamu"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1749,7 +1749,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "pokemaniak"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1807,7 +1807,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "blackmonk"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1865,7 +1865,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "pegaz"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1923,7 +1923,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "cardstore"]
               env:
                 - name: PLANSZOMAT_DB
@@ -1981,7 +1981,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "superserie"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2039,7 +2039,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "zagrajnik"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2097,7 +2097,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "strategia"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2155,7 +2155,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "2d6"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2213,7 +2213,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "osnowa"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2271,7 +2271,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "rgfk"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2329,7 +2329,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "gnom"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2387,7 +2387,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "strefamtg"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2445,7 +2445,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "bolter"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2503,7 +2503,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "graal"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2560,7 +2560,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "kruk"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2617,7 +2617,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "granna"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2674,7 +2674,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "panmysza"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2731,7 +2731,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "merfolk"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2788,7 +2788,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "onyks"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2845,7 +2845,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "zahoryzont"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2902,7 +2902,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "rone"]
               env:
                 - name: PLANSZOMAT_DB
@@ -2959,7 +2959,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "slavdom"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3016,7 +3016,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "awakenrealms"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3073,7 +3073,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "ogrygames"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3130,7 +3130,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "pokegemcollector"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3187,7 +3187,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "tcghub"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3244,7 +3244,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "colligere"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3301,7 +3301,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "gamingforge"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3358,7 +3358,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "chochliki"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3415,7 +3415,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "pokecollect"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3472,7 +3472,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "taktykaistrategia"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3529,7 +3529,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "alpakagra"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3586,7 +3586,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "tcglove"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3643,7 +3643,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "time4magic"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3700,7 +3700,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "redraft"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3757,7 +3757,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "juniorkurczak"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3814,7 +3814,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "lootquest"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3871,7 +3871,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "24hobby"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3928,7 +3928,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "futurex"]
               env:
                 - name: PLANSZOMAT_DB
@@ -3985,7 +3985,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "maginarium"]
               env:
                 - name: PLANSZOMAT_DB
@@ -4042,7 +4042,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "moriongames"]
               env:
                 - name: PLANSZOMAT_DB
@@ -4099,7 +4099,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "warfactory"]
               env:
                 - name: PLANSZOMAT_DB
@@ -4156,7 +4156,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "paladynat"]
               env:
                 - name: PLANSZOMAT_DB
@@ -4213,7 +4213,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "canislupus"]
               env:
                 - name: PLANSZOMAT_DB
@@ -4270,7 +4270,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "battlestash"]
               env:
                 - name: PLANSZOMAT_DB
@@ -4327,7 +4327,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "strefamarzen"]
               env:
                 - name: PLANSZOMAT_DB
@@ -4384,7 +4384,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "mepel"]
               env:
                 - name: PLANSZOMAT_DB
@@ -4440,7 +4440,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "aleplanszowki"]
               env:
                 - name: PLANSZOMAT_DB
@@ -4497,7 +4497,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               args: ["crawl", "magplanszowy"]
               env:
                 - name: PLANSZOMAT_DB
@@ -4551,7 +4551,7 @@ spec:
             - name: ghcr-pull
           containers:
             - name: cli
-              image: ghcr.io/outsider255/najtanszaplansza-cli:2d7bbe73ce2009628f5540535d1c78afb45b52d7
+              image: ghcr.io/outsider255/najtanszaplansza-cli:6021ad36e6da054031078eb7b26254dfd71614ec
               # No date argument: the command defaults to today in UTC, and the crawls
               # it depends on ran at 01:00-02:00 the same UTC day. Only failure to reach a
               # strict majority of enabled shops blocks publication; a minority outage still
