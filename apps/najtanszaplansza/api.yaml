@@ -72,9 +72,10 @@ spec:
           resources:
             requests:
               cpu: 100m
-              memory: 128Mi
+              memory: 384Mi
             limits:
-              memory: 512Mi
+              # Two catalogues at once while a new version is read: peaks of 430-500 MB, measured 2027-01-01.
+              memory: 1Gi
 ---
 apiVersion: v1
 kind: Service
