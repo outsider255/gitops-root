@@ -2,7 +2,7 @@
 # catalog-nightly.yaml); check-matches 04:15; read-announcements 04:30; publish-issue 05:00.
 # The crawls run as independent parallel pods (~100-160Mi each), so the node (32Gi) and
 # Postgres carry them all at once; the 3h gap to catalog-nightly absorbs a slow crawl.
-# Order is load-bearing: catalog-nightly places the night's new offers before
+# Order is load-bearing: catalog-nightly re-confirms the night's listings before
 # publish-issue reads them. publish-issue also refuses unless a majority of enabled shops
 # have a finished crawl_run for that UTC date — so a mass overrun yields no issue rather
 # than a wrong one, while one overrunning shop does not sink the whole night.
@@ -381,7 +381,9 @@ metadata:
   namespace: najtanszaplansza
 spec:
   # Onboarded 2026-09-30: ~8,900 product pages, first full crawl about 4 h.
-  suspend: false
+  # Suspended 2027-01-02: Cloudflare answers 403 to this server, not one good run since 2026-12-16 (two tries a night).
+  # Resume once the shop lets us in or gives us a product file.
+  suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over 01:00 should skip a badly-missed slot rather than
@@ -611,7 +613,9 @@ metadata:
   namespace: najtanszaplansza
 spec:
   # Onboarded 2026-10-31: ~4,800 product pages (sitemap), first full crawl a few hours.
-  suspend: false
+  # Suspended 2027-01-02: Cloudflare answers 403 to this server, not one good run since 2026-12-16 (two tries a night).
+  # Resume once the shop lets us in or gives us a product file.
+  suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over 01:00 should skip a badly-missed slot rather than
@@ -4353,7 +4357,9 @@ metadata:
   namespace: najtanszaplansza
 spec:
   # Onboarded 2026-09-30: ~20,000 product pages: the first full crawl (~9 h) exceeds the 7 h deadline below and completes over two nights; later nights fetch only changed pages plus the staleness floor.
-  suspend: false
+  # Suspended 2027-01-02: Cloudflare answers 403 to this server, not one good run since 2026-12-16 (two tries a night).
+  # Resume once the shop lets us in or gives us a product file.
+  suspend: true
   timeZone: Etc/UTC
   schedule: "0 1 * * *"
   # A node/controller outage over 01:00 should skip a badly-missed slot rather than

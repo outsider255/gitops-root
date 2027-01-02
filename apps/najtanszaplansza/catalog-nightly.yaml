@@ -12,7 +12,9 @@ spec:
   failedJobsHistoryLimit: 3
   jobTemplate:
     spec:
-      activeDeadlineSeconds: 10800
+      # It only re-confirms listings and refreshes the catalogue, a few minutes; the owner's PC matches new offers.
+      # Ends before publish-issue at 05:00.
+      activeDeadlineSeconds: 3000
       backoffLimit: 0
       template:
         spec:
@@ -33,21 +35,15 @@ spec:
                 - >-
                   umask 077;
                   mkdir -p /data/catalog-nightly/runs /data/catalog-nightly/cache;
-                  exec dotnet najtanszaplansza.Cli.dll catalog-nightly
+                  exec dotnet Planszomat.Cli.dll catalog-nightly
                   --output /data/catalog-nightly/runs
                   --cache /data/catalog-nightly/cache
-                  --page-size 25 --concurrency 16 --time-budget 150 --judge-in-flight 24
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
                     secretKeyRef:
                       name: najtanszaplansza-db
                       key: PLANSZOMAT_DB
-                - name: TYPESAFE_API_KEY
-                  valueFrom:
-                    secretKeyRef:
-                      name: najtanszaplansza-typesafe
-                      key: TYPESAFE_API_KEY
               resources:
                 requests: { cpu: 100m, memory: 256Mi }
                 limits: { cpu: "1", memory: 1Gi }
