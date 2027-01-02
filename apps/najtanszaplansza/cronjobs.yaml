@@ -1,5 +1,5 @@
 # UTC sequence (check-shipping only on Mondays, 06:00): check-categories 00:30; crawls 01:00; catalog-nightly 04:00 (in
-# catalog-nightly.yaml); check-matches 04:15; read-announcements 04:30; publish-issue 05:00.
+# catalog-nightly.yaml); read-announcements 04:30; check-assignments 04:45; publish-issue 05:00.
 # The crawls run as independent parallel pods (~100-160Mi each), so the node (32Gi) and
 # Postgres carry them all at once; the 3h gap to catalog-nightly absorbs a slow crawl.
 # Order is load-bearing: catalog-nightly places the night's new offers before
@@ -105,14 +105,13 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: check-matches
+  name: check-assignments
   namespace: najtanszaplansza
 spec:
-  # Suspended 2026-10-31: it gates the old matcher, failed nightly since 2026-08-21 on 18
-  # offers nobody acted on, and the rebuild replaces it with the golden set.
-  suspend: true
-  # A 15-minute start window plus this 15-minute deadline ends by 04:45, before publish.
-  schedule: "15 4 * * *"
+  suspend: false
+  # After the crawls and catalog-nightly. Fails, and so alerts, when a shop's prices as a whole are far from the other
+  # shops' (without VAT, in euros): the log names the shop and the ratio. Reads only; about 10 s and 250 MB.
+  schedule: "45 4 * * *"
   timeZone: Etc/UTC
   startingDeadlineSeconds: 900
   concurrencyPolicy: Forbid
@@ -124,7 +123,7 @@ spec:
       # failed Job exists, so kept failures re-alerted for weeks. A day still leaves the log.
       ttlSecondsAfterFinished: 86400
       activeDeadlineSeconds: 900
-      # Leaks are a finding, not a crash: fail once and keep the pod so its log stays readable.
+      # Wrong prices are a finding, not a crash: fail once and keep the pod so its log stays readable.
       backoffLimit: 0
       template:
         spec:
@@ -134,7 +133,7 @@ spec:
           containers:
             - name: cli
               image: ghcr.io/outsider255/najtanszaplansza-cli:6860d097645480c4fb4c22e60830e28914552567
-              args: ["check-matches"]
+              args: ["check-assignments"]
               env:
                 - name: PLANSZOMAT_DB
                   valueFrom:
