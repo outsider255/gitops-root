@@ -27,7 +27,7 @@ spec:
             fsGroup: 1654
           containers:
             - name: nightly
-              image: ghcr.io/outsider255/najtanszaplansza-cli:caba31fd8cb8d1910e53bcb20f852fdd0144d416
+              image: ghcr.io/outsider255/najtanszaplansza-cli:01e2824f034d27d4dad480c714999f39776eec05
               command: ["/bin/sh", "-ec"]
               args:
                 - >-
