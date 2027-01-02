@@ -21,7 +21,7 @@ Run from a trusted PowerShell 7 workstation. The former OVH node and all cluster
 | `najtanszaplansza` | `najtanszaplansza-api-tls` | `tls.crt`, `tls.key` | cert-manager from `api.najtanszaplansza.pl` Ingress and ClusterIssuer |
 | `najtanszaplansza` | `najtanszaplansza-rclone` | ConfigMap, not a Secret | Created by `apps/najtanszaplansza/backup-cronjob.yaml` |
 | `najtanszaplansza` | `najtanszaplansza-identity` | `ZITADEL_ISSUER`, `OIDC_AUDIENCE`, `ZITADEL_ROLE_CLAIM` | `pwsh tools/najtanszaplansza-identity/bootstrap-secret.ps1 -Audience <client-or-project-id>` |
-| `najtanszaplansza` | `najtanszaplansza-typesafe` | `TYPESAFE_API_KEY` | Operator TypeSafe account; create out of band |
+| `najtanszaplansza` | `najtanszaplansza-typesafe` | `TYPESAFE_API_KEY` | Operator TypeSafe account; create out of band. No workload reads it while the owner's PC does the matching |
 | `najtanszaplansza` | `najtanszaplansza-backup` | R2 endpoint and access credentials | Application repo backup-secret script; obtain token in Cloudflare |
 | `zitadel` | `zitadel-db` | `POSTGRES_PASSWORD`, `ZITADEL_PASSWORD` | `pwsh apps/zitadel/bootstrap-secrets.ps1` |
 | `zitadel` | `zitadel-masterkey` | `masterkey` | `pwsh apps/zitadel/bootstrap-secrets.ps1` |
